@@ -235,12 +235,14 @@
          before hitting the mobile media query break limits.
          ===================================================================== */
       .hero-title-work {
-        font-size: clamp(10rem, 14vw, 22rem) !important;
+        font-size: clamp(5rem, 6vw, 13rem) !important;
         font-weight: 800;
         line-height: 0.85;
         letter-spacing: -3px;
         text-transform: uppercase;
         display: block;
+        overflow-wrap: break-word;
+        word-break: break-word;
         color: var(--text-primary);
       }
 
