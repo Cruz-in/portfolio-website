@@ -19,6 +19,7 @@
 
     <link rel="preload" href="fonts/bebas.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/playfair.woff2" as="font" type="font/woff2" crossorigin />
 
     <link rel="stylesheet" href="stylesheets/main.css" />
     <link rel="stylesheet" href="stylesheets/devices.css" />
@@ -53,18 +54,16 @@
   <body>
     <a href="#main-content" class="skip-link">Skip to Content</a>
 
-    <div class="curtain" aria-hidden="true">
-      <div class="curtain-lines">
-        <p>&gt; Say hello</p>
-        <p>&gt; Make a plan</p>
-        <p>&gt; Design it</p>
-        <p>&gt; Build it</p>
-        <p>&gt; Test it on a phone</p>
-        <p>&gt; Ready.</p>
-      </div>
-      <p class="curtain-name">CRUZ<span class="accent-dot">.</span></p>
+    <!-- A quick welcome: my name, a ring that draws itself around it, then the ring opens onto the site.
+         Once per visit, and CSS clears it by itself. -->
+    <div class="welcome" aria-hidden="true">
+      <svg class="welcome-ring" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="58" />
+        <circle cx="60" cy="60" r="58" pathLength="1" />
+      </svg>
+      <p class="welcome-name">CRUZ<span class="accent-dot">.</span></p>
+      <p class="welcome-hi">Welcome</p>
     </div>
-
 
     <header class="site-header">
       <a href="index.html" class="pill site-logo" aria-label="Cruz, home">CRUZ<span class="accent-dot">.</span></a>
@@ -168,18 +167,37 @@
         </div>
         <div class="wall">
           <canvas id="fluid-hero" class="block" aria-hidden="true"></canvas>
-          <img
-            class="face"
-            src="images/portrait.webp"
-            width="736"
-            height="784"
-            fetchpriority="high"
-            alt="Silhouette portrait of Cruz in front of a red block" />
+          <!-- The dashboard my clients log in to. A copy with made-up numbers, never a real client's. -->
+          <div class="phone hero-phone" role="img" aria-label="Example of the dashboard my clients get. It shows that the website is online, 12 leads in December and 340 visits. The business and numbers are made up.">
+            <div class="phone-body" aria-hidden="true">
+              <span class="edge"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i></span>
+              <span class="island"></span>
+              <div class="screen glass dash">
+                <p class="dash-time">9:41</p>
+                <p class="dash-bar"><b>CRUZ<span class="accent-dot">.</span></b><span>Client portal</span></p>
+                <p class="dash-label">Your project</p>
+                <p class="dash-title">Example Bakery</p>
+                <div class="dash-card dash-dark"><p class="dash-label">Your website</p><p class="dash-stat"><i></i>Online</p></div>
+                <div class="dash-card">
+                  <p class="dash-h">Your website leads</p>
+                  <p class="dash-n"><b>12</b> leads in December</p>
+                  <div class="dash-bars"><i style="--h:17%"><b></b><span>Jul</span></i><i style="--h:25%"><b></b><span>Aug</span></i><i style="--h:42%"><b></b><span>Sep</span></i><i style="--h:33%"><b></b><span>Oct</span></i><i style="--h:58%"><b></b><span>Nov</span></i><i style="--h:100%"><b>12</b><span>Dec</span></i></div>
+                </div>
+                <div class="dash-card">
+                  <p class="dash-h">Your website visitors</p>
+                  <p class="dash-n"><b>340</b> visits in 30 days</p>
+                  <svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M0 22 12 19 24 20 36 14 48 16 60 10 72 12 84 5 100 3V26H0z" /><path d="M0 22 12 19 24 20 36 14 48 16 60 10 72 12 84 5 100 3" /></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="pop pop-lead" aria-hidden="true"><b>New lead</b>Sam wants a quote for a birthday cake.<small>Example</small></p>
+          <p class="pop pop-reply" aria-hidden="true"><b>Reply from Cruz</b>Your new photos are up.<small>Example</small></p>
         </div>
       </section>
 
       <div class="strip">
-        <label class="strip-pause"><input type="checkbox" aria-label="Pause the moving words" /></label>
+        <label class="strip-pause"><input type="checkbox" aria-label="Pause the moving words and phone" /></label>
         <div class="strip-move" aria-hidden="true">
           <p>More customers <i></i> New websites <i></i> Redesigns <i></i> Found on Google and AI <i></i> Leads in one place <i></i> Change it yourself <i></i> Keep your domain <i></i> Made in Winnipeg <i></i>&nbsp;</p>
           <p>More customers <i></i> New websites <i></i> Redesigns <i></i> Found on Google and AI <i></i> Leads in one place <i></i> Change it yourself <i></i> Keep your domain <i></i> Made in Winnipeg <i></i>&nbsp;</p>
@@ -198,6 +216,7 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 21h8M12 16v5" /></svg><span><b>Design, code and launch</b>One person for all of it</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg><span><b><a href="work.html#modern-circuit">Modern Circuit</a></b>Electricians with a site I built</span></li>
         </ul>
+        <img class="who-face" src="images/portrait.webp" width="736" height="784" loading="lazy" alt="Silhouette portrait of Cruz" />
         <div class="line night" data-play role="img" aria-label="The usual way, your message goes from you to sales, a manager, a designer and then a developer. With me, it goes from you straight to Cruz.">
           <p class="line-h">The usual way</p>
           <p class="line-long"><span>You</span><i></i><span>Sales</span><i></i><span>Manager</span><i></i><span>Designer</span><i></i><span>Developer</span></p>

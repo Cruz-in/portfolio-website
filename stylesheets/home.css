@@ -1,5 +1,270 @@
 /* CRUZ PLAMONDON PORTFOLIO: Home only. Shared parts are in main.css. */
 
+/* --- FIRST SCREEN: my client dashboard on a phone, in front of the red block ---
+   Everything on the phone is sized in cqw, so it scales with the phone. */
+.hero-phone {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(62vw, 27rem);
+  translate: -50%;
+  /* Comes in last: flies up from below while the phone inside it turns to face you. */
+  animation: fly 1.5s calc(var(--wait) + 1s) var(--ease) backwards;
+}
+.hero-phone .phone-body {
+  transform-style: preserve-3d;
+  transform: perspective(110rem) rotateY(-24deg) rotateX(6deg) rotateZ(5deg); /* stays turned to the side */
+  animation:
+    twist 1.9s calc(var(--wait) + 1s) cubic-bezier(0.45, 0, 0.2, 1.25) backwards, /* turns a little too far, then settles */
+    float 3.2s calc(var(--wait) + 3s) ease-in-out infinite alternate; /* then floats, slowly */
+  box-shadow: inset 0 0 0 0.7cqw #8b95a3, inset 0 0 0 1.3cqw #2a303a;
+}
+.hero-phone .phone-body::before {
+  display: none; /* the flat side button; it can't sit on a solid edge */
+}
+/* The phone's thickness: 16 thin slices stacked behind the glass, about as deep
+   as a real phone. Together they read as one solid metal edge. */
+.edge i {
+  position: absolute;
+  inset: 0;
+  background: #7d8693;
+  border-radius: 15.5cqw;
+  transform: translateZ(calc(var(--i) * -0.55cqw));
+}
+.edge {
+  position: absolute; /* has to be a box, or the browser flattens the slices */
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.edge i:nth-child(-n + 2) { background: #b9c1cb; } /* bright rim by the glass */
+.edge i:nth-child(n + 14) { background: #4d5561; } /* darker towards the back */
+@keyframes fly {
+  from {
+    transform: translateY(120%);
+  }
+}
+@keyframes twist {
+  from {
+    transform: perspective(110rem) rotateY(-76deg) rotateX(6deg) rotateZ(20deg);
+  }
+}
+/* Studio light, switched on as the phone lands.
+   ::before lights the red wall behind the phone.
+   ::after is the floor: a soft pool of light with the phone's shadow in it. */
+.hero-phone::before,
+.hero-phone::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  animation: glow 1.4s calc(var(--wait) + 2s) ease-out backwards;
+}
+.hero-phone::before {
+  inset: 14% -58% 24%;
+  background: radial-gradient(closest-side, rgba(255, 98, 74, 0.9), rgba(255, 82, 58, 0.45) 55%, transparent);
+}
+.hero-phone::after {
+  inset: 86% -55% -10%;
+  background:
+    radial-gradient(28% 24% at 52% 60%, rgba(30, 8, 4, 0.7), rgba(30, 8, 4, 0.3) 55%, transparent),
+    radial-gradient(closest-side, #fffaf5, rgba(255, 236, 222, 0.85) 40%, rgba(255, 214, 194, 0.35) 72%, transparent);
+}
+.hero-phone::after {
+  animation:
+    glow 1.4s calc(var(--wait) + 2s) ease-out backwards,
+    float-shadow 3.2s calc(var(--wait) + 3s) ease-in-out infinite alternate;
+}
+@keyframes float {
+  to {
+    translate: 0 -3cqw;
+  }
+}
+@keyframes float-shadow {
+  to {
+    scale: 0.93; /* the shadow tightens as the phone lifts */
+  }
+}
+/* The pause button on the moving words stops the float too. */
+body:has(.strip-pause :checked) .hero-phone .phone-body,
+body:has(.strip-pause :checked) .hero-phone::after {
+  animation-play-state: running, paused;
+}
+@keyframes glow {
+  from {
+    opacity: 0;
+  }
+}
+.dash {
+  padding: 3.4cqw 5cqw 0;
+  color: #2b2b2b;
+  background: radial-gradient(#c9bbb1 0.3cqw, transparent 0.4cqw) 0 0 / 6cqw 6cqw #eaddd5;
+  font-size: 3.7cqw;
+  line-height: 1.35;
+}
+.dash-time {
+  padding-left: 4cqw;
+  font-weight: 700;
+}
+.dash-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6cqw 0 5cqw;
+  padding: 2.4cqw 4.6cqw;
+  background: #f4eee9;
+  border-radius: 10cqw;
+  box-shadow: 1cqw 1cqw 3cqw rgba(0, 0, 0, 0.1);
+}
+.dash :is(.dash-bar b, .dash-title, .dash-h, .dash-stat, .dash-n b) {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  line-height: 1;
+}
+.dash-bar b {
+  font-size: 7cqw;
+}
+.dash-label {
+  color: #5a5a5a;
+  font-size: 3cqw;
+  font-weight: 700;
+}
+.dash-title {
+  margin: 1cqw 0 4cqw;
+  padding: 0.6cqw 0 0 2.6cqw;
+  font-size: 12cqw;
+  border-left: 1.4cqw solid var(--red);
+}
+.dash-card {
+  margin-bottom: 3.4cqw;
+  padding: 4cqw;
+  background: #f4eee9;
+  border: 1px solid #b9aca3;
+  box-shadow: 1.6cqw 1.6cqw 0 rgba(0, 0, 0, 0.1);
+}
+.dash-dark {
+  color: #eaddd5;
+  background: #212529;
+  border: 0;
+  border-top: 0.9cqw solid var(--red);
+}
+.dash-dark .dash-label {
+  color: #c4bab4;
+}
+.dash-stat {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  margin-top: 1cqw;
+  font-size: 9cqw;
+}
+.dash-stat i {
+  width: 2.8cqw;
+  height: 2.8cqw;
+  background: #4ade80;
+  border-radius: 50%;
+}
+.dash-h {
+  font-size: 6cqw;
+}
+.dash-n b {
+  margin-right: 1cqw;
+  font-size: 13cqw;
+}
+.dash-bars {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2.4cqw;
+  align-items: end;
+  height: 27cqw;
+  margin-top: 4cqw;
+  padding-bottom: 5cqw;
+}
+.dash-bars i {
+  position: relative;
+  height: var(--h);
+  font-style: normal;
+  font-size: 3cqw;
+  text-align: center;
+  background: #b7aaa1;
+  transform-origin: bottom;
+  animation: bar 0.9s calc(var(--wait) + 2.2s) var(--ease) backwards;
+}
+.dash-bars i:last-child {
+  background: var(--red);
+}
+.dash-bars b {
+  position: absolute;
+  inset: -4.4cqw 0 auto;
+}
+.dash-bars span {
+  position: absolute;
+  inset: 100% 0 auto;
+}
+@keyframes bar {
+  from {
+    height: 0;
+  }
+}
+.dash svg {
+  display: block;
+  width: 100%;
+  height: 16cqw;
+  margin-top: 2cqw;
+  fill: rgba(217, 56, 41, 0.16);
+}
+.dash svg path + path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+/* Two notes beside the phone. They only show where there's room for them. */
+.pop {
+  position: absolute;
+  z-index: 1;
+  display: none;
+  width: 21rem;
+  padding: 1.4rem 1.6rem;
+  color: #2b2b2b;
+  background: #f4eee9;
+  border-radius: 1.6rem;
+  box-shadow: 0 1.8rem 4rem -1.2rem rgba(20, 4, 2, 0.55);
+  font-size: 1.5rem;
+  line-height: 1.4;
+  animation: rise 0.8s calc(var(--wait) + 2.7s) var(--ease) backwards;
+}
+.pop b,
+.pop small {
+  display: block;
+}
+.pop small {
+  color: #5a5a5a;
+  font-size: 1.3rem;
+}
+.pop-reply {
+  animation-delay: calc(var(--wait) + 2.9s);
+}
+@media (min-width: 901px) {
+  .hero-phone {
+    top: 48%;
+    /* the phone is about 2.07 times as tall as it is wide, so this keeps all of it on screen */
+    width: min(56%, 36rem, calc((100svh - var(--header-h) - 16rem) / 2.07));
+    translate: -50% -50%;
+  }
+}
+@media (min-width: 1361px) {
+  .pop {
+    display: block;
+  }
+  .pop-lead {
+    top: 28.5%; /* over the empty side of the Online card */
+    right: 2.4rem;
+  }
+  .pop-reply {
+    bottom: 17%;
+    left: -5.2rem; /* clear of the numbers on the screen */
+  }
+}
+
 /* --- WHO I AM: the one all-red section --- */
 .who {
   --text: #ffffff;
@@ -46,6 +311,16 @@
 }
 .who h2 {
   white-space: nowrap;
+}
+/* My silhouette, standing on the black panel below it. */
+.who-face {
+  display: block;
+  width: min(62%, 24rem); /* width only, so a narrow screen can never squash it */
+  height: auto;
+  margin: 4rem auto 0;
+}
+.who-face + .line {
+  margin-top: 0;
 }
 .who-lead {
   max-width: 34ch;
@@ -1522,23 +1797,28 @@
 @media (min-width: 901px) {
   .who {
     display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 6rem;
-    align-items: end;
+    grid-template-columns: 1fr auto;
+    column-gap: 4rem;
   }
-  .who > :not(h2, .who-lead) {
+  .who > :not(h2, .who-lead, .facts, .who-face) {
     grid-column: 1 / -1;
+  }
+  .who-face {
+    grid-area: 1 / 2 / span 3;
+    align-self: end;
+    width: auto;
+    height: min(38vw, 56rem);
+    margin: 0;
+  }
+  .who > .facts {
+    margin-bottom: 4.8rem;
   }
   .who > .link {
     justify-self: start;
   }
-  .facts,
-  .points {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3.2rem;
-  }
   .points {
     grid-template-columns: 1fr 1fr;
+    gap: 3.2rem;
   }
   .line {
     border-radius: var(--round);
