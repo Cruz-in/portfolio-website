@@ -1,0 +1,1845 @@
+/*
+  CRUZ PLAMONDON PORTFOLIO
+  01 Colours and sizes     05 Settings and search    09 Work
+  02 Page basics           06 First screens          10 Contact
+  03 Type                  07 Photos, last screen    11 Small helpers
+  04 Menu, buttons, footer 08 About                  12 Reduced motion, print
+
+  The look: beige paper with dots that stay still while the page moves over
+  them, one red, huge chunky headings, square boxes with a hard red shadow, and
+  pill buttons. Dark and red sections break it up. Home has its own file,
+  home.css. The laptops and phones are in devices.css.
+*/
+
+/* The fonts, kept on this site so nothing waits for Google. */
+@font-face {
+  font-family: "Bebas Neue";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/bebas.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/inter.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/playfair.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --- 01. COLOURS AND SIZES --- */
+:root {
+  --header-h: 6.4rem;
+  --gutter: 2rem;
+  --space: 8rem; /* above and below every section */
+  --red: #d93829; /* behind white text */
+  --night: #17191c;
+  --round: clamp(1.6rem, 1.8vw, 2.4rem); /* every big box and picture */
+  --float: 0 1px 2px rgba(43, 20, 12, 0.12), 0 1.8rem 4rem -1.6rem rgba(43, 20, 12, 0.4);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Every section reads these, so a section can switch its own colours. */
+body {
+  --bg: #eaddd5;
+  --panel: #f4eee9;
+  --text: #2b2b2b;
+  --soft: #4b4540;
+  --line: #9c9c9c;
+  --accent: #d93829;
+  --dot: #b8ada6; /* soft enough to read over */
+  --red-text: #b92a1d; /* small red words need to be darker on beige */
+  color: var(--text);
+}
+html.dark-mode body,
+.night,
+.panel {
+  --bg: #0d0d0d;
+  --panel: #1a1a1a;
+  --text: #f4eee9;
+  --soft: #bdb4ad;
+  --line: #3a3836;
+  --accent: #ff4a33;
+  --red-text: #ff4a33;
+  --dot: #3a3836;
+  color: var(--text);
+}
+.night,
+html.dark-mode .night {
+  --bg: var(--night);
+  background: var(--night);
+}
+@media (min-width: 901px) {
+  :root {
+    --header-h: 8.8rem;
+    --gutter: 4rem;
+    --space: clamp(10rem, 10vw, 16rem);
+  }
+}
+@media (min-width: 1200px) {
+  :root {
+    /* Nothing gets wider than 144rem, however big the screen is. */
+    --gutter: max(5rem, calc((100vw - 144rem) / 2));
+  }
+}
+
+/* --- 02. PAGE BASICS --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  font-size: 62.5%; /* 1rem = 10px */
+  font-synthesis: none; /* Bebas Neue has one weight; faked bold smears it */
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  scrollbar-color: #d93829 #eaddd5;
+  overflow-x: hidden;
+}
+html.dark-mode {
+  scrollbar-color: #ff4a33 #0d0d0d;
+}
+html:has(body.is-locked) {
+  overflow: hidden;
+}
+body {
+  padding-top: var(--header-h);
+  overflow-x: clip; /* "hidden" here would break position: sticky */
+  font: 500 1.6rem/1.6 "Inter", sans-serif;
+  background: var(--bg);
+}
+/* The dots stay put while everything else scrolls over them. */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  height: 100lvh;
+  background: radial-gradient(var(--dot) 1px, transparent 1.4px) 0 0 / 24px 24px;
+  pointer-events: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+::selection {
+  background: #d93829;
+  color: #ffffff;
+}
+/* Browsers that can, fade from page to page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .site-logo {
+    view-transition-name: logo;
+  }
+  .site-nav {
+    view-transition-name: menu;
+  }
+  .site-settings {
+    view-transition-name: settings;
+  }
+  /* The red highlight slides across to the page you picked. */
+  .lens {
+    view-transition-name: lens;
+  }
+  ::view-transition-new(curtain) {
+    animation: none;
+  }
+  ::view-transition-old(root) {
+    animation: leave 0.25s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: arrive 0.5s var(--ease) both;
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(-3rem);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1.6rem);
+  }
+}
+/* One full-width section, with its words on the shared left edge. */
+.band {
+  padding: var(--space) var(--gutter);
+}
+
+/* --- 03. TYPE --- */
+h1,
+h2,
+h3,
+h4,
+dt {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  line-height: 0.94;
+  text-transform: uppercase;
+  text-wrap: balance;
+  -webkit-text-stroke: 0.018em currentColor; /* chunkier than the font comes */
+}
+/* One soft word among the heavy ones. */
+h2 em,
+.foot-open em {
+  font: italic 600 0.86em/1 "Playfair Display", Georgia, serif;
+  text-transform: lowercase;
+  -webkit-text-stroke: 0;
+  color: var(--accent);
+}
+/* The red bar beside a section's title. */
+.head h2,
+.bar {
+  padding-left: 0.18em;
+  border-left: 0.09em solid var(--accent);
+}
+/* Three sizes: a page's own title, a section, and something inside one. */
+.giant {
+  font-size: clamp(11rem, 17vw, 26rem);
+  line-height: 0.82;
+}
+.giant-demos {
+  font-size: clamp(8rem, 13vw, 20rem);
+}
+.mega {
+  font-size: clamp(6rem, 7.4vw, 11.2rem);
+  line-height: 0.9;
+}
+.big {
+  font-size: clamp(3.6rem, 3.6vw, 5.2rem);
+}
+.small {
+  font-size: clamp(2.6rem, 2vw, 3rem);
+  line-height: 1;
+}
+.big,
+.small {
+  letter-spacing: 0.018em; /* room for the thicker strokes */
+}
+.mega {
+  letter-spacing: 0.01em;
+}
+.lead {
+  max-width: 40ch;
+  font-size: clamp(2rem, 1.7vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.text {
+  max-width: 62ch;
+}
+.copy {
+  max-width: 54ch;
+}
+.text,
+.copy,
+.project-text p,
+.case p {
+  color: var(--soft);
+}
+.text + .text,
+.copy + .copy {
+  margin-top: 1.6rem;
+}
+/* A section's title on the left, one sentence about it on the right. */
+.head {
+  display: grid;
+  gap: 2.4rem;
+  margin-bottom: 4.8rem;
+}
+.accent-dot {
+  color: var(--red);
+}
+@media (min-width: 901px) {
+  .head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 6rem;
+    margin-bottom: 7.2rem;
+  }
+}
+
+/* --- 04. MENU, BUTTONS, FOOTER --- */
+/* Frosted glass pills: logo and settings at the top, and the menu at the top
+   on computers or along the bottom, under your thumb, on phones. */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+  pointer-events: none;
+}
+.pill {
+  pointer-events: auto;
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+  border-radius: 5rem;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.5),
+    4px 6px 16px rgba(0, 0, 0, 0.14);
+}
+@supports not (color: color-mix(in srgb, red, red)) {
+  .pill {
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+}
+html.dark-mode .pill {
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.1),
+    4px 6px 16px rgba(0, 0, 0, 0.4);
+}
+/* How far down the page you are. Browsers without it show nothing. */
+.site-header::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+@supports (animation-timeline: scroll()) {
+  .site-header::after {
+    animation: along linear both;
+    animation-timeline: scroll();
+  }
+}
+@keyframes along {
+  to {
+    transform: scaleX(1);
+  }
+}
+.site-logo {
+  padding: 1rem 1.8rem 0.6rem;
+  font: 400 2.8rem/1 "Bebas Neue", sans-serif;
+  text-decoration: none;
+}
+.site-nav {
+  position: fixed;
+  bottom: 1.2rem;
+  left: 50%;
+  width: min(36rem, 100% - 2.4rem);
+  padding: 0.5rem;
+  translate: -50%;
+}
+.site-links {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  list-style: none;
+}
+.site-links a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 5.4rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  border-radius: 5rem;
+}
+.site-links svg {
+  width: 2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform 0.3s var(--ease);
+}
+.site-links [aria-current="page"] {
+  font-weight: 800;
+}
+.site-links [aria-current="page"] svg {
+  color: var(--accent);
+}
+.lens {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(217, 56, 41, 0.15);
+  border: 1px solid rgba(217, 56, 41, 0.5);
+  border-radius: 5rem;
+  pointer-events: none;
+  transition: transform 0.4s var(--ease);
+}
+.site-links a:active svg {
+  transform: scale(0.88);
+}
+@media (hover: hover) {
+  .site-links a:hover svg {
+    transform: scale(1.12);
+  }
+}
+@media (max-width: 700px) {
+  html {
+    scroll-padding: 2rem 0 9rem;
+  }
+  body {
+    padding-bottom: 8.8rem; /* so the menu never covers the end of the page */
+  }
+}
+@media (min-width: 701px) {
+  .site-header {
+    position: fixed;
+  }
+  .site-logo {
+    margin-right: auto;
+  }
+  .site-nav {
+    position: static;
+    width: auto;
+    translate: none;
+  }
+  .site-links a {
+    flex-direction: row;
+    gap: 0.8rem;
+    min-height: 4.4rem;
+    padding: 0 1.8rem;
+    font-size: 1.5rem;
+  }
+  .site-links svg {
+    width: 1.8rem;
+  }
+}
+
+.badge,
+.btn-submit {
+  display: inline-block;
+  max-width: 100%;
+  padding: 1.5rem 3rem 1.3rem;
+  font: 400 2.2rem/1.1 "Bebas Neue", sans-serif;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--red);
+  border: 0;
+  border-radius: 5rem;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    background-color 0.2s;
+}
+.lift {
+  box-shadow: var(--float);
+  transition: transform 0.4s var(--ease);
+}
+@media (hover: hover) {
+  .badge:hover,
+  .btn-submit:hover {
+    background: #212529;
+    box-shadow: 4px 4px 0 var(--red);
+    transform: translate(-2px, -2px);
+  }
+  .night .badge:hover {
+    color: #2b2b2b;
+    background: #eaddd5;
+  }
+  /* Boxes only drift up. The hard red shadow is for things you can press. */
+  .lift:hover {
+    transform: translateY(-4px);
+  }
+}
+.badge:active,
+.btn-submit:active {
+  transform: translate(1px, 1px);
+  box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.25);
+}
+.btn-submit[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: wait;
+}
+.link {
+  display: inline-block;
+  padding: 1rem 0;
+  font-weight: 600;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.8rem;
+  margin-top: 3.2rem;
+}
+/* Something shown in a frame of its own. */
+.panel {
+  overflow: hidden;
+  color: var(--text);
+  background: #17191c;
+  border: 1px solid #17191c;
+  border-radius: var(--round);
+}
+
+/* The footer is a second menu: a big name, four doors, and whether I'm free. */
+.site-footer {
+  background: var(--bg);
+  border-top: 2px solid var(--line);
+}
+.foot-name {
+  padding: 2.4rem var(--gutter) 1.2rem;
+  font: 400 min(16.2vw, 27rem) / 0.8 "Bebas Neue", sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: 0.018em currentColor;
+}
+.foot-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: solid var(--line);
+  border-width: 1px 0;
+}
+.foot-links a {
+  display: grid;
+  align-content: space-between;
+  gap: 2.4rem;
+  padding: 2rem;
+  text-decoration: none;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.foot-links a:nth-child(even) {
+  border-left: 1px solid var(--line);
+}
+.foot-links a:nth-child(n + 3) {
+  border-top: 1px solid var(--line);
+}
+.foot-links span {
+  font: 400 2.8rem/1 "Bebas Neue", sans-serif;
+  text-transform: uppercase;
+}
+.foot-links svg {
+  width: 4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  transition: transform 0.4s var(--ease);
+}
+.foot-links small {
+  font-size: 1.4rem;
+  line-height: 1.45;
+}
+@media (hover: hover) {
+  .foot-links a:hover {
+    color: var(--bg);
+    background: var(--text);
+  }
+  .foot-links a:hover svg {
+    transform: translateX(1rem);
+  }
+}
+@media (max-width: 700px) {
+  .foot-links a {
+    gap: 1.2rem;
+    padding: 1.6rem;
+  }
+}
+.foot-last {
+  display: grid;
+  gap: 3.2rem;
+  padding: 3.2rem var(--gutter);
+}
+.foot-last a {
+  display: inline-block;
+  margin-right: 2rem;
+  padding: 1rem 0;
+}
+.foot-open {
+  font-weight: 700;
+}
+.foot-open em {
+  display: block;
+  padding-bottom: 0.16em;
+  font-size: clamp(9rem, 12vw, 16rem);
+  line-height: 0.9;
+}
+@media (min-width: 901px) {
+  .foot-links {
+    padding-inline: var(--gutter);
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .foot-links a {
+    gap: 4.8rem;
+    padding: 3.2rem;
+  }
+  .foot-links a:nth-child(n + 2) {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  .foot-last {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+}
+
+/* --- 05. SETTINGS AND SEARCH --- */
+.site-settings {
+  position: relative;
+}
+.site-settings summary {
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  list-style: none;
+  cursor: pointer;
+}
+.site-logo:focus-visible,
+.site-links a:focus-visible,
+.site-settings summary:focus-visible {
+  outline-color: var(--text);
+  outline-offset: -4px;
+  border-radius: 5rem;
+}
+.site-settings summary::-webkit-details-marker {
+  display: none;
+}
+.site-settings svg {
+  width: 2rem;
+  height: 2rem;
+}
+/* The panel, the rolling knobs and the search button are from the old site.
+   The panel is solid so the page behind never shows through its words. */
+.site-settings summary svg {
+  transition: transform 0.5s var(--ease);
+}
+.site-settings[open] summary svg {
+  color: var(--accent);
+  transform: rotate(120deg);
+}
+.site-settings::details-content {
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    content-visibility 0.25s allow-discrete;
+}
+.site-settings[open]::details-content {
+  opacity: 1;
+}
+.site-settings-menu {
+  position: absolute;
+  top: calc(100% + 1.2rem);
+  right: 0;
+  width: 26rem;
+  padding: 2.4rem;
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+  border-radius: 2.4rem;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.5),
+    8px 8px 20px rgba(0, 0, 0, 0.18);
+}
+html.dark-mode .site-settings-menu {
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.1),
+    8px 8px 20px rgba(0, 0, 0, 0.5);
+}
+.site-settings[open] .site-settings-menu {
+  animation: flyout 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.site-settings[open] .site-settings-menu > * {
+  animation: flyout 0.5s calc(var(--n) * 0.06s) cubic-bezier(0.25, 1, 0.5, 1) backwards;
+}
+.site-settings-menu > :nth-child(1) { --n: 1; }
+.site-settings-menu > :nth-child(2) { --n: 2; }
+.site-settings-menu > :nth-child(3) { --n: 3; }
+.site-settings-menu > :nth-child(4) { --n: 4; }
+@keyframes flyout {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+.site-settings-menu svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.settings-title {
+  padding-left: 1rem;
+  font: 400 2.4rem/1 "Bebas Neue", sans-serif;
+  border-left: 3px solid var(--accent);
+}
+.setting-search {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 1.6rem 0 0.8rem;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.puck,
+.knob {
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  border-radius: 50%;
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.6),
+    3px 3px 9px rgba(0, 0, 0, 0.25);
+}
+html.dark-mode :is(.puck, .knob) {
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.25),
+    3px 3px 9px rgba(0, 0, 0, 0.6);
+}
+.puck {
+  z-index: 1;
+  width: 4.4rem;
+  height: 4.4rem;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.search-words {
+  margin-left: -2rem;
+  padding: 1rem 2rem 1rem 3rem;
+  font: 700 1.4rem/1 "Inter", sans-serif;
+  color: #ffffff;
+  background: #c93224;
+  border-radius: 0 5rem 5rem 0;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+@media (hover: hover) {
+  .setting-search:hover .puck {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  .setting-search:hover .search-words {
+    color: var(--panel);
+    background: var(--text);
+    transform: translateX(6px);
+  }
+}
+.setting-search:active .puck {
+  transform: scale(0.94);
+}
+.setting {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  min-height: 5.2rem;
+  font: 600 1.6rem/1 "Inter", sans-serif;
+  cursor: pointer;
+}
+.toggle {
+  position: relative;
+  width: 6.8rem;
+  height: 3.4rem;
+  background: color-mix(in srgb, var(--text) 18%, transparent);
+  border-radius: 5rem;
+  box-shadow:
+    inset 2px 2px 6px rgba(0, 0, 0, 0.25),
+    inset -1px -1px 2px rgba(255, 255, 255, 0.3);
+  transition: background-color 0.4s;
+}
+.knob {
+  position: absolute;
+  top: -0.3rem;
+  left: -0.2rem;
+  width: 4rem;
+  height: 4rem;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+/* Two pictures share the knob. Rolling it swaps one for the other. */
+.knob svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.3s,
+    transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.knob svg + svg,
+:checked + .toggle svg:first-child {
+  opacity: 0;
+  transform: scale(0.5) rotate(-90deg);
+}
+:checked + .toggle svg + svg {
+  opacity: 1;
+  transform: none;
+}
+:checked + .toggle {
+  background: var(--red);
+}
+:checked + .toggle .knob {
+  transform: translateX(3.2rem) rotate(360deg);
+}
+.setting:active .knob {
+  scale: 0.94;
+}
+:focus-visible + .toggle {
+  outline: 3px solid var(--text);
+  outline-offset: 5px;
+}
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  display: none;
+  background: rgba(9, 11, 16, 0.75);
+}
+.drawer-overlay.is-active {
+  display: block;
+}
+.drawer-panel {
+  position: fixed;
+  top: 12vh;
+  left: 50%;
+  z-index: 20;
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 64rem);
+  max-height: 76vh;
+  padding: 2.5rem;
+  background: var(--panel);
+  border-radius: 1.6rem;
+  opacity: 0;
+  transform: translate(-50%, 2rem);
+  transition:
+    transform 0.3s var(--ease),
+    opacity 0.3s,
+    visibility 0.3s;
+}
+.drawer-panel.is-active {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.drawer-header {
+  display: flex;
+  gap: 1rem;
+}
+.drawer-form {
+  flex: 1;
+}
+.drawer-form input {
+  width: 100%;
+  padding: 1.3rem 1.8rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid #7a6d65;
+  border-radius: 0.8rem;
+}
+.close-search-btn {
+  width: 4.8rem;
+  font-size: 2.2rem;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.drawer-content {
+  margin-top: 2rem;
+  overflow-y: auto;
+}
+.drawer-content h4 {
+  font-size: 2.2rem;
+}
+.drawer-results {
+  list-style: none;
+}
+.drawer-results a,
+.drawer-empty {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.3rem 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.drawer-results .accent-dot {
+  color: var(--red-text);
+}
+.drawer-results a:hover {
+  color: var(--red-text);
+}
+.result-category {
+  font-weight: 400;
+}
+
+/* --- 06. FIRST SCREENS --- */
+/* Big name, one line, two buttons, then the portrait in front of a red block
+   that sweeps in from the side. */
+.top {
+  --f: 51vw;
+  --wait: 0s;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--header-h));
+  overflow: hidden;
+}
+.top-about {
+  --f: 38vw;
+  border-bottom: 1px solid var(--line);
+}
+.top h1 {
+  padding: 2.8rem 0 0 var(--gutter);
+}
+.letters {
+  display: flex;
+  height: calc(var(--f) * 0.7); /* how tall the capitals are */
+  overflow: hidden;
+  font-size: var(--f);
+  line-height: 0.7;
+}
+.letters span {
+  position: relative;
+  top: 0.05em;
+  animation: stand 0.9s calc(var(--wait) + var(--n, 0) * 0.07s) var(--ease) backwards;
+}
+.letters span:nth-child(2) { --n: 1; }
+.letters span:nth-child(3) { --n: 2; }
+.letters span:nth-child(4) { --n: 3; }
+.letters span:nth-child(5) { --n: 4; }
+.letters span:nth-child(6) { --n: 5; }
+@keyframes stand {
+  from {
+    transform: translateY(110%);
+  }
+}
+.floor {
+  padding: 2rem var(--gutter) 0;
+  animation: drop 0.8s calc(var(--wait) + 0.15s) var(--ease) backwards;
+}
+.floor p {
+  max-width: 26ch;
+  font-size: clamp(2.1rem, 2.3vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.floor .actions {
+  margin-top: 1.8rem;
+}
+.wall {
+  position: relative;
+  flex: 1;
+  min-height: 32rem;
+  margin-top: 2rem;
+}
+.block {
+  position: absolute;
+  inset: 14% 0 0;
+  width: 100%;
+  height: 86%;
+  background: #a32015;
+  animation: sweep 1.3s calc(var(--wait) + 0.15s) var(--ease) backwards;
+}
+@keyframes sweep {
+  from {
+    transform: translateX(100%);
+  }
+}
+.face {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  translate: -50%;
+  animation: rise 1.2s calc(var(--wait) + 0.4s) var(--ease) backwards;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8rem);
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-2.4rem);
+  }
+}
+@media (min-width: 901px) {
+  .top {
+    --f: min(29vw, calc((100svh - var(--header-h)) * 0.62), 49rem);
+    position: relative;
+    justify-content: center;
+    min-height: calc(100svh - var(--header-h) - 8rem);
+  }
+  .top-about {
+    --f: min(23vw, calc((100svh - var(--header-h)) * 0.5), 40rem);
+  }
+  .top h1,
+  .top .floor {
+    position: relative;
+    z-index: 1;
+    width: 58%;
+  }
+  .top h1 {
+    padding-top: 0;
+  }
+  .top .floor {
+    padding-top: 3.6rem;
+  }
+  .floor .actions {
+    margin-top: 2.8rem;
+  }
+  .wall {
+    position: absolute;
+    inset: 0 0 0 58%;
+    margin: 0;
+  }
+  .block {
+    border-radius: var(--round) 0 0 var(--round); /* runs off the right edge */
+    inset: 24% 0 auto;
+    height: 46%;
+  }
+  .face {
+    height: min(94%, 82rem, 45vw); /* never wider than the red block */
+  }
+}
+
+/* The opening: my name on a dark curtain that lifts. Once per visit. */
+.curtain {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening .curtain {
+    view-transition-name: curtain; /* above the menu when you arrive from another page */
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #eaddd5;
+    background: #212529 radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.4px) 0 0 / 24px 24px;
+    animation: lift 0.5s 0.35s cubic-bezier(0.7, 0, 0.1, 1) both;
+  }
+  .opening .top {
+    --wait: 0.4s;
+  }
+}
+@keyframes lift {
+  to {
+    visibility: hidden;
+    transform: translateY(-100%);
+  }
+}
+.curtain-name {
+  font: 400 clamp(12rem, 22vw, 32rem) / 0.8 "Bebas Neue", sans-serif;
+  -webkit-text-stroke: 0.018em currentColor;
+  animation: inhale 0.8s var(--ease) both;
+}
+.curtain .accent-dot {
+  -webkit-text-stroke-color: var(--red);
+}
+@keyframes inhale {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  35% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.curtain-lines {
+  position: absolute;
+  top: 3.2rem;
+  left: var(--gutter);
+  font: 700 1.5rem/1.9 ui-monospace, Consolas, monospace;
+  color: #ff5a45;
+}
+.curtain-lines p {
+  animation: line 0.01s calc(var(--n, 0) * 0.05s) backwards;
+}
+.curtain-lines p:nth-child(2) { --n: 1; }
+.curtain-lines p:nth-child(3) { --n: 2; }
+.curtain-lines p:nth-child(4) { --n: 3; }
+.curtain-lines p:nth-child(5) { --n: 4; }
+.curtain-lines p:nth-child(6) { --n: 5; }
+@keyframes line {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The strip of words that keeps moving. */
+.strip {
+  position: relative;
+  overflow: hidden;
+  padding: 1.6rem 0 1.3rem;
+  color: #ff5a45;
+  background: #212529;
+}
+.strip-move {
+  display: flex;
+  width: max-content;
+  animation: strip 32s linear infinite;
+}
+.strip-pause {
+  z-index: 1;
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 5.6rem;
+  background: #212529;
+  cursor: pointer;
+}
+.strip-pause input {
+  appearance: none;
+  color: #f4eee9;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  outline-offset: -4px;
+  cursor: pointer;
+  background: linear-gradient(90deg, currentColor 35%, transparent 35% 65%, currentColor 65%) center / 1.4rem 1.6rem no-repeat;
+}
+.strip-pause input:checked {
+  background: conic-gradient(from 240deg at 100% 50%, currentColor 60deg, transparent 0) center / 1.4rem 1.6rem no-repeat;
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip-pause {
+    display: none;
+  }
+}
+.strip:has(:checked) .strip-move,
+.strip:hover .strip-move {
+  animation-play-state: paused;
+}
+.strip p {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  min-width: 100vw; /* so there is never a gap on wide screens */
+  font: 400 clamp(2.8rem, 3.6vw, 4.8rem) / 1 "Bebas Neue", sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.strip i {
+  display: inline-block;
+  width: 0.26em;
+  height: 0.26em;
+  margin: 0 0.5em 0.2em;
+  background: currentColor;
+}
+@keyframes strip {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Coming in as you scroll: boxes from the left, pictures from below, words from
+   above. scripts.js adds these, so nothing is hidden without it. */
+.page-intro > * {
+  animation: drop 0.8s var(--ease) backwards;
+}
+.enter.wait {
+  opacity: 0;
+}
+.enter.in {
+  animation: drop 0.8s calc(var(--n, 0) * 0.09s) var(--ease) backwards;
+}
+.enter-box.in {
+  animation-name: slide;
+}
+.enter-pic.in {
+  animation-name: rise;
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(-5vw);
+  }
+}
+
+/* --- 07. PHOTOS, AND THE LAST SCREEN --- */
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--round);
+}
+.end {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--space) var(--gutter);
+}
+.end .city {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.end::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(var(--night), transparent 30% 70%, var(--night)),
+    radial-gradient(90% 70% at 80% 100%, rgba(217, 56, 41, 0.75), transparent),
+    rgba(5, 5, 5, 0.72);
+}
+.end h2 {
+  font-size: clamp(8rem, 12vw, 19rem);
+  line-height: 0.86;
+}
+.end-words {
+  margin-top: 2.8rem;
+}
+.end-words p {
+  max-width: 30ch;
+  margin-bottom: 2.8rem;
+  font-size: clamp(2rem, 1.7vw, 2.4rem);
+  line-height: 1.4;
+}
+
+/* --- 08. ABOUT --- */
+.about .lead {
+  margin: 2.8rem 0;
+}
+.about-pic {
+  border-radius: var(--round);
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin-top: 2.8rem;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.tenets {
+  display: grid;
+  gap: 4rem;
+}
+.tenets section,
+.points > * {
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--line);
+}
+.tenets h3 {
+  margin-bottom: 1.4rem;
+}
+@media (min-width: 901px) {
+  .about {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    column-gap: 6rem;
+  }
+  .about-side {
+    grid-row: 1 / span 8;
+  }
+  .about > :not(.about-side) {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .about .lead {
+    margin-top: 0;
+  }
+  .tenets {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7rem 5rem;
+  }
+}
+
+/* --- 09. WORK --- */
+.page-intro .text {
+  margin-top: 3.2rem;
+}
+.work-index {
+  margin-top: 4rem;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+.work-index a {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.6rem 0;
+  font-size: 1.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-top: 1px solid var(--line);
+  transition:
+    color 0.2s,
+    padding 0.4s var(--ease);
+}
+.work-index a::after {
+  content: "\2193";
+  content: "\2193" / "";
+  color: var(--red-text);
+}
+.work-index a:hover {
+  padding-left: 1.2rem;
+  color: var(--red-text);
+}
+.project {
+  padding: var(--space) var(--gutter);
+}
+.name {
+  padding-top: 3.2rem;
+}
+.name p,
+.kind {
+  font-size: 1.5rem;
+  color: var(--soft);
+}
+.name :is(h2, h3) {
+  margin-top: 1rem;
+}
+.project-body {
+  display: grid;
+  gap: 4.8rem;
+  padding-top: 3.2rem;
+}
+.case-kind {
+  margin: 2.4rem 0 0.8rem;
+  font-size: 1.5rem;
+}
+.case h3 {
+  margin-bottom: 1.2rem;
+}
+.case p + p {
+  margin-top: 1.4rem;
+}
+.case img,
+.shot {
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+}
+.shot {
+  width: 100%;
+  margin-top: 3.2rem;
+}
+.project-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2rem;
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+.project-facts div {
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--line);
+}
+.project-facts dt {
+  font: 600 1.5rem/1.5 "Inter", sans-serif;
+  text-transform: none;
+}
+.project-facts dd {
+  color: var(--soft);
+}
+.project-text > * {
+  max-width: 72rem;
+}
+.project-text h3 {
+  margin: 5.6rem 0 1.4rem;
+  font-size: clamp(3rem, 2.5vw, 3.8rem);
+}
+.project-text h3:first-child {
+  margin-top: 0;
+}
+.project-text p + p {
+  margin-top: 1.6rem;
+}
+.project-text .badge {
+  margin-top: 4rem;
+}
+.project-text details {
+  margin-top: 3.2rem;
+  border: solid var(--line);
+  border-width: 1px 0;
+}
+.project-text summary {
+  padding: 1.6rem 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.project-text details[open] {
+  padding-bottom: 3.2rem;
+}
+.project-text details h3 {
+  margin-top: 3.2rem;
+}
+.case-trio {
+  display: grid;
+  gap: 6rem;
+  margin-top: 5.6rem;
+}
+.mega + .text {
+  margin-top: 2.8rem;
+}
+@media (max-width: 900px) {
+  /* Laptop screenshots, cropped so the words in them can be read. */
+  .shot[src*="work-mc"] {
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .shot[src*="mc-form"] {
+    object-position: left;
+  }
+}
+@media (min-width: 901px) {
+  .intro-work {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    column-gap: 6rem;
+    align-items: end;
+  }
+  .intro-work .work-index {
+    grid-area: 1 / 2 / span 2;
+    margin: 0;
+  }
+  .project {
+    display: grid;
+    grid-template: auto auto 1fr / 4fr 7fr;
+    column-gap: 6rem;
+  }
+  .project .stage {
+    grid-column: 1 / -1;
+  }
+  .project .name {
+    grid-area: 2 / 1;
+    padding-top: 5.6rem;
+  }
+  .project-body {
+    display: contents;
+  }
+  .project-side {
+    position: sticky;
+    top: calc(var(--header-h) + 3rem);
+    grid-area: 3 / 1;
+    align-self: start;
+    padding-top: 3.2rem;
+  }
+  .project-text {
+    grid-area: 2 / 2 / span 2;
+    padding-top: 6rem;
+  }
+  .project-facts {
+    display: block;
+  }
+  .case-trio {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+  }
+}
+
+/* --- 10. CONTACT --- */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.contact-top {
+  padding: 5.6rem var(--gutter) 4rem;
+}
+.contact-top .text {
+  margin-top: 1rem;
+}
+.contact-after {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 5.6rem var(--gutter) 32rem;
+}
+.contact-after .city {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  -webkit-mask: linear-gradient(transparent 20%, #000000 80%);
+  mask: linear-gradient(transparent 20%, #000000 80%);
+}
+.contact-after ol {
+  margin-top: 1.6rem;
+  list-style-position: inside;
+}
+.contact-after li {
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--line);
+}
+.contact-after li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+.contact-panel {
+  padding: 4.8rem var(--gutter) 6.4rem;
+}
+.field {
+  margin-bottom: 2.5rem;
+  border: 0;
+}
+.field > label,
+.field > legend,
+.contact-panel summary {
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+}
+.field > label {
+  display: block;
+}
+.field > label span {
+  font-weight: 400;
+}
+.field > input,
+.field > textarea,
+#live-shake-form {
+  display: grid;
+  gap: 1.4rem;
+  justify-items: start;
+  margin-top: 2.4rem;
+}
+.demo-input {
+  display: block;
+  width: 100%;
+  padding: 1.3rem 1.5rem;
+  font: inherit;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid #7a6d65;
+  border-radius: 0.8rem;
+  resize: vertical;
+}
+.field > input:focus,
+.field > textarea:focus {
+  border-color: var(--accent);
+  outline: 3px solid var(--accent);
+  outline-offset: 0;
+}
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.picks label {
+  position: relative;
+}
+.picks input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.picks span {
+  display: block;
+  padding: 1rem 1.8rem;
+  font-weight: 600;
+  border: 1px solid #7a6d65;
+  border-radius: 0.8rem;
+}
+.picks input:checked + span {
+  color: var(--bg);
+  background: var(--text);
+  border-color: var(--text);
+}
+/* A tick too, so a choice doesn't depend on colour. */
+.picks input:checked + span::after {
+  content: "\2713";
+  position: absolute;
+  top: -0.7rem;
+  right: -0.5rem;
+  width: 2rem;
+  height: 2rem;
+  font: 700 1.3rem/2rem "Inter", sans-serif;
+  text-align: center;
+  color: #ffffff;
+  background: var(--red);
+  border-radius: 50%;
+}
+.picks span,
+.btn-back {
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.2s;
+}
+.picks label:active span,
+.btn-back:active {
+  transform: scale(0.95);
+}
+@media (hover: hover) {
+  .picks label:hover span,
+  .btn-back:hover {
+    border-color: var(--text);
+  }
+}
+.picks input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.contact-panel details {
+  margin-bottom: 2.5rem;
+  border: solid var(--line);
+  border-width: 1px 0;
+}
+.contact-panel summary {
+  margin: 0;
+  padding: 1.5rem 0;
+  cursor: pointer;
+}
+/* The form sits in its own box, one step at a time. */
+#contact-form,
+.contact-done {
+  padding: 2.8rem 2rem;
+  background: var(--panel);
+  border-radius: var(--round);
+  box-shadow: var(--float);
+}
+#contact-form .field > :is(input, textarea) {
+  background: var(--input, #ffffff);
+}
+html.dark-mode #contact-form {
+  --input: #0d0d0d;
+}
+.contact-panel {
+  scroll-margin-top: -2.4rem;
+}
+.form-step:focus {
+  outline: none;
+}
+.form-step:not([hidden]) {
+  animation: step-in 0.45s var(--ease);
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(2.4rem);
+  }
+}
+.form-step h2 {
+  margin: 0.6rem 0 2.8rem;
+}
+.step-count {
+  font-weight: 700;
+  color: var(--red-text);
+}
+.field > legend span {
+  font-weight: 400;
+}
+.hint {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  color: var(--soft);
+}
+.field > [aria-invalid="true"] {
+  border: 2px solid var(--red-text);
+}
+.field-error:not(:empty) {
+  margin-top: 0.8rem;
+  font-weight: 600;
+  color: var(--red-text);
+}
+#need-error:not(:empty) {
+  margin: 0 0 1.2rem;
+}
+.contact-panel details .field:first-of-type {
+  margin-top: 1rem;
+}
+.form-end {
+  display: flex;
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+.btn-back {
+  flex: none;
+  padding: 0 2.4rem;
+  font: 600 1.6rem/1 "Inter", sans-serif;
+  color: inherit;
+  background: none;
+  border: 1px solid #7a6d65;
+  border-radius: 5rem;
+  cursor: pointer;
+}
+#contact-form [hidden] {
+  display: none;
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+.contact-panel .btn-submit {
+  width: 100%;
+  padding-block: 1.8rem 1.6rem;
+}
+.form-error:not(:empty) {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--red);
+  border-radius: 0.8rem;
+}
+.contact-done:focus {
+  outline: none;
+}
+.contact-done .text {
+  margin: 2rem 0;
+}
+.contact-done .btn-back {
+  margin-right: 2rem;
+  padding-block: 1.4rem;
+}
+@media (min-width: 901px) {
+  .contact {
+    grid-template: auto 1fr / 1fr 1fr;
+    min-height: calc(100vh - var(--header-h));
+  }
+  .contact-top,
+  .contact-after {
+    padding-right: 6rem;
+  }
+  .contact-top {
+    padding-block: 7.2rem 0;
+  }
+  .contact-after {
+    margin-top: -1px; /* no hairline between the two dark blocks */
+  }
+  .contact-panel {
+    grid-area: 1 / 2 / span 2;
+    padding: 7.2rem var(--gutter) 7.2rem 6rem;
+  }
+  #contact-form,
+  .contact-done {
+    padding: 4.8rem;
+  }
+  .giant-contact {
+    font-size: clamp(11rem, 12vw, 19rem);
+  }
+}
+
+/* --- 11. SMALL HELPERS --- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.skip-link {
+  position: fixed;
+  top: -10rem;
+  left: 2rem;
+  z-index: 30;
+  padding: 1.5rem 3rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--red);
+}
+.skip-link:focus-visible {
+  top: 1rem;
+  outline-color: #ffffff;
+}
+/* On phones the logo is the Home link. */
+@media (max-width: 350px) {
+  .giant-contact {
+    font-size: 29vw;
+  }
+}
+
+/* --- 12. REDUCED MOTION, PRINT --- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .site-header,
+  .drawer-overlay,
+  .drawer-panel,
+  .curtain,
+  .strip,
+  .wall,
+  .city,
+  .photo,
+  .redo img,
+  .redo::before,
+  .set,
+  .ba,
+  .ba-foot,
+  canvas,
+  button,
+  .badge,
+  .end,
+  .site-footer {
+    display: none !important;
+  }
+  .enter {
+    opacity: 1 !important;
+  }
+  body {
+    padding: 0;
+  }
+  body::before {
+    display: none;
+  }
+  body * {
+    color: #000000 !important;
+    background: none !important;
+  }
+}

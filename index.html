@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eaddd5" />
+    <title>Cruz Plamondon | Websites for small businesses in Winnipeg</title>
+    <meta name="description" content="Websites for small businesses in Winnipeg, built to help you get customers: set up for Google and AI search, easy to contact, and your leads in one place." />
+    <!-- ponytail: swap this address in all 5 pages once there's a real domain -->
+    <meta property="og:title" content="Cruz Plamondon | Websites that help you get more customers" />
+    <meta property="og:description" content="Websites for small businesses in Winnipeg, built to help you get customers: set up for Google and AI search, easy to contact, and your leads in one place." />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://cruz-portfolio.cruzplamondon.workers.dev/" />
+    <meta property="og:url" content="https://cruz-portfolio.cruzplamondon.workers.dev/" />
+    <meta property="og:image" content="https://cruz-portfolio.cruzplamondon.workers.dev/images/share-card.jpg" />
+    <meta property="og:image:alt" content="Cruz. I build websites for small businesses in Winnipeg." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090b10'/%3E%3Crect x='10' y='10' width='12' height='12' fill='%23d93829'/%3E%3C/svg%3E" />
+
+    <link rel="preload" href="fonts/bebas.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="stylesheets/main.css" />
+    <link rel="stylesheet" href="stylesheets/devices.css" />
+    <link rel="stylesheet" href="stylesheets/home.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Cruz Plamondon",
+        "jobTitle": "Web developer",
+        "description": "Builds websites for small businesses in Winnipeg.",
+        "url": "https://cruz-portfolio.cruzplamondon.workers.dev/",
+        "image": "https://cruz-portfolio.cruzplamondon.workers.dev/images/share-card.jpg",
+        "address": { "@type": "PostalAddress", "addressLocality": "Winnipeg", "addressRegion": "Manitoba", "addressCountry": "CA" },
+        "sameAs": ["https://github.com/cruz-in"]
+      }
+    </script>
+    <script>
+      if (localStorage.getItem("system-theme") === "dark") {
+        document.documentElement.classList.add("dark-mode");
+        document.querySelector('meta[name="theme-color"]').content = "#0d0d0d";
+      }
+      // The opening plays once per visit.
+      if (!location.hash && !sessionStorage.getItem("opened")) {
+        sessionStorage.setItem("opened", "1");
+        document.documentElement.classList.add("opening");
+      }
+    </script>
+  </head>
+
+  <body>
+    <a href="#main-content" class="skip-link">Skip to Content</a>
+
+    <div class="curtain" aria-hidden="true">
+      <div class="curtain-lines">
+        <p>&gt; Say hello</p>
+        <p>&gt; Make a plan</p>
+        <p>&gt; Design it</p>
+        <p>&gt; Build it</p>
+        <p>&gt; Test it on a phone</p>
+        <p>&gt; Ready.</p>
+      </div>
+      <p class="curtain-name">CRUZ<span class="accent-dot">.</span></p>
+    </div>
+
+
+    <header class="site-header">
+      <a href="index.html" class="pill site-logo" aria-label="Cruz, home">CRUZ<span class="accent-dot">.</span></a>
+      <nav class="pill site-nav" aria-label="Main">
+        <ul class="site-links">
+          <li><a href="index.html" aria-current="page"><i class="lens"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Home</a></li>
+          <li><a href="work.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" /></svg>Work</a></li>
+          <li><a href="philosophy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>About</a></li>
+          <li><a href="https://cruz-portfolio.cruzplamondon.workers.dev/contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" /></svg>Contact</a></li>
+        </ul>
+      </nav>
+      <details class="pill site-settings">
+        <summary aria-label="Settings">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+        </summary>
+        <div class="site-settings-menu">
+          <p class="settings-title">Settings</p>
+          <button type="button" class="setting-search js-open-search"><span class="puck"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.4-4.4" /></svg></span><span class="search-words">Search this site</span></button>
+          <label class="setting"><input type="checkbox" id="theme-switch" class="sr-only" /><span class="toggle" aria-hidden="true"><span class="knob"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" /><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" /></svg><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" /></svg></span></span>Dark mode</label>
+          <label class="setting"><input type="checkbox" class="audio-switch-input sr-only" /><span class="toggle" aria-hidden="true"><span class="knob"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z" /><path d="m23 9-6 6M17 9l6 6" /></svg><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z" /><path d="M19 5a10 10 0 0 1 0 14M15.5 8.5a5 5 0 0 1 0 7" /></svg></span></span>Sound</label>
+        </div>
+      </details>
+    </header>
+
+    <div class="drawer-overlay" aria-hidden="true"></div>
+    <section class="drawer-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <p class="sr-only" id="search-said" role="status"></p>
+      <div class="drawer-header">
+        <form class="drawer-form">
+          <label for="drawer-search-input" class="sr-only">Search</label>
+          <input
+            type="text"
+            id="drawer-search-input"
+            placeholder="Search this site"
+            autocomplete="off"
+            disabled />
+        </form>
+      </div>
+      <section class="drawer-content">
+        <h4>QUICK LINKS</h4>
+        <ul class="drawer-results"></ul>
+      </section>
+    </section>
+
+    <!-- Drawings used by the example site below -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c987" /><stop offset="1" stop-color="#fdf1d6" /></linearGradient>
+        <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#e9ad62" />
+                          <stop offset="0.55" stop-color="#bf7030" />
+                          <stop offset="1" stop-color="#7d3f16" />
+                        </linearGradient>
+        <g id="scene-bread"><circle cx="150" cy="96" r="94" fill="#f0c98e" />
+                      <ellipse cx="150" cy="172" rx="128" ry="12" fill="#6d3a17" opacity="0.28" />
+                      <path d="M24 132C16 74 78 38 150 38s134 36 126 94c-3 26-22 36-46 36H70c-24 0-43-10-46-36Z" fill="url(#crust)" />
+                      <g fill="none" stroke="#fbe6c2" stroke-width="9" stroke-linecap="round">
+                        <path d="M78 74c12 12 16 30 14 48" />
+                        <path d="M122 60c13 14 17 34 15 56" />
+                        <path d="M168 58c13 14 17 34 15 56" />
+                        <path d="M212 68c12 12 16 30 14 48" />
+                      </g></g>
+        <g id="scene-yard">
+          <path fill="url(#sky-day)" d="M0 0h800v400H0z" />
+          <circle cx="640" cy="130" r="58" fill="#e8892f" />
+          <path fill="#a9bf86" d="M0 330c150-70 270-60 420-20s260 0 380-50v170H0z" />
+          <g fill="#2c5a3f"><circle cx="560" cy="290" r="82" /><circle cx="650" cy="310" r="66" /><circle cx="60" cy="280" r="90" /></g>
+          <path fill="#5b3a26" d="M552 330h18v90h-18zM52 340h18v80H52z" />
+          <path fill="#fff8ea" d="M150 230h310v190H150z" /><path fill="#eadbc0" d="M390 230h70v190h-70z" />
+          <path fill="#a8432b" d="M120 236 270 110h130l100 126z" /><path fill="#8a3420" d="M400 110l100 126H390z" />
+          <path fill="#12372a" d="M300 310h60v110h-60z" /><circle cx="348" cy="368" r="5" fill="#f2b04a" />
+          <path fill="#a9d0d6" d="M180 280h84v68h-84z" /><path stroke="#fff8ea" stroke-width="7" d="M222 280v68M180 314h84" />
+          <path fill="#1d4a34" d="M140 392h140v36H140zM374 392h110v36H374z" />
+          <path fill="#5d9c4e" d="M0 412h800v188H0z" />
+          <path fill="#76b361" d="M0 470 200 412h80L60 600H0zM210 600 380 412h70L420 600zM580 600 540 412h70l180 188zM800 540 690 412h70l40 26z" />
+          <path fill="#e9dcc0" d="M302 420h56l-40 180H190z" />
+        </g>
+      </defs>
+    </svg>
+
+    <main id="main-content">
+      <section class="top">
+        <h1>
+          <span class="sr-only">Cruz. Websites for small businesses in Winnipeg</span>
+          <span class="letters" aria-hidden="true"><span>C</span><span>R</span><span>U</span><span>Z</span><span class="accent-dot">.</span></span>
+        </h1>
+        <div class="floor">
+          <p>Hi, I'm Cruz. I build websites that help Winnipeg businesses get more customers.</p>
+          <div class="actions">
+            <a href="https://cruz-portfolio.cruzplamondon.workers.dev/contact" class="badge">Start a project</a>
+            <a href="work.html" class="link">See my work</a>
+          </div>
+        </div>
+        <div class="wall">
+          <canvas id="fluid-hero" class="block" aria-hidden="true"></canvas>
+          <img
+            class="face"
+            src="images/portrait.webp"
+            width="736"
+            height="784"
+            fetchpriority="high"
+            alt="Silhouette portrait of Cruz in front of a red block" />
+        </div>
+      </section>
+
+      <div class="strip">
+        <label class="strip-pause"><input type="checkbox" aria-label="Pause the moving words" /></label>
+        <div class="strip-move" aria-hidden="true">
+          <p>More customers <i></i> New websites <i></i> Redesigns <i></i> Found on Google and AI <i></i> Leads in one place <i></i> Change it yourself <i></i> Keep your domain <i></i> Made in Winnipeg <i></i>&nbsp;</p>
+          <p>More customers <i></i> New websites <i></i> Redesigns <i></i> Found on Google and AI <i></i> Leads in one place <i></i> Change it yourself <i></i> Keep your domain <i></i> Made in Winnipeg <i></i>&nbsp;</p>
+        </div>
+      </div>
+
+      <section id="about" class="who band">
+        <h2 class="giant">Who I am</h2>
+        <p class="who-lead">
+          I'm a student developer in one of Winnipeg's most advanced tech
+          programs. I plan your site with you, design it, build it and put it
+          online.
+        </p>
+        <ul class="facts" role="list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-13a7 7 0 0 0-14 0c0 6 7 13 7 13z" /><circle cx="12" cy="9" r="2.5" /></svg><span><b>Winnipeg, Manitoba</b>Where I live and work</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 21h8M12 16v5" /></svg><span><b>Design, code and launch</b>One person for all of it</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg><span><b><a href="work.html#modern-circuit">Modern Circuit</a></b>Electricians with a site I built</span></li>
+        </ul>
+        <div class="line night" data-play role="img" aria-label="The usual way, your message goes from you to sales, a manager, a designer and then a developer. With me, it goes from you straight to Cruz.">
+          <p class="line-h">The usual way</p>
+          <p class="line-long"><span>You</span><i></i><span>Sales</span><i></i><span>Manager</span><i></i><span>Designer</span><i></i><span>Developer</span></p>
+          <p class="line-h">With me</p>
+          <p class="line-short"><span>You</span><i></i><span>Cruz<b class="accent-dot">.</b></span></p>
+          <p class="line-note">If you have a question, you ask the person who built it.</p>
+        </div>
+        <ul class="points" role="list">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2" /></svg>
+            <h3 class="small">You get what your customers need</h3>
+            <p class="copy">
+              You need a site that loads fast, looks right on a phone and makes
+              it easy to call or send a message. Before I design anything, I ask
+              who your customers are and what they want to know.
+            </p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+            <h3 class="small">I stay around after launch</h3>
+            <p class="copy">
+              If something breaks, or you want to change a page, you know who to
+              message.
+            </p>
+          </li>
+        </ul>
+        <a class="link" href="philosophy.html">More about me</a>
+      </section>
+
+      <section id="work" class="work band night">
+        <div class="head">
+          <h2 class="mega">My work</h2>
+        </div>
+        <article class="lead-job">
+          <a class="stage duo" href="https://moderncircuit.ca/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <div class="laptop rise">
+              <div class="lid"><div class="screen glass"><img src="images/work-modern-circuit.webp" width="1262" height="789" alt="" loading="lazy" /></div></div>
+              <div class="deck"></div>
+            </div>
+            <div class="phone rise" aria-hidden="true">
+              <div class="phone-body">
+                <div class="screen glass">
+                  <div class="island"></div>
+                  <div class="mc-bar"><div class="mc-logo"></div></div>
+                  <div class="mc-job"></div>
+                </div>
+              </div>
+            </div>
+          </a>
+          <div class="name">
+            <p>Live client website, still looked after</p>
+            <h3 class="mega">Modern Circuit</h3>
+          </div>
+          <div class="words">
+            <p class="copy">
+              People hiring an electrician want to know three things: can you do
+              my job, can I trust you, and roughly what will it cost. This site
+              answers all three, and the quote form shows a ballpark price as you
+              fill it in.
+            </p>
+            <a class="link" href="https://moderncircuit.ca/" target="_blank" rel="noopener">Visit moderncircuit.ca</a>
+            <a class="link" href="work.html#modern-circuit">Read what I did</a>
+          </div>
+        </article>
+        <div class="actions">
+          <a class="badge" href="https://cruz-portfolio.cruzplamondon.workers.dev/contact">Start a project</a>
+          <a class="link" href="work.html">See every website I've built</a>
+        </div>
+      </section>
+
+      <section id="leads" class="leads band">
+        <div class="head">
+          <h2 class="mega">Nobody wakes up wanting a website</h2>
+          <p class="lead">You want more calls, more bookings and more jobs. The website is how I help you get them.</p>
+        </div>
+        <ol class="parts" role="list">
+          <li class="panel">
+            <h3 class="mega">People find you</h3>
+            <div>
+              <p>
+                I set your site up so Google can read it, and so AI tools like
+                ChatGPT can too when someone asks who to hire. You might hear
+                this called <b>SEO</b> (for search engines) or <b>AEO and AIO</b>
+                (for AI answers).
+              </p>
+              <div class="proof" aria-hidden="true">
+                <p class="proof-ask">Who can fix my porch light in Winnipeg?</p>
+                <p class="proof-say"><b>Your business</b>Electrician in Winnipeg. Good reviews, and you can ask for a quote online.</p>
+                <p class="proof-tag">Made-up example. I can't promise AI will pick you.</p>
+              </div>
+            </div>
+          </li>
+          <li class="panel">
+            <h3 class="mega">They contact you</h3>
+            <div>
+              <p>
+                Your photos, reviews and prices answer their questions. Then a
+                short form or a call button makes it easy to reach you,
+                <b>even at midnight</b>.
+              </p>
+              <div class="proof" aria-hidden="true">
+                <p class="proof-say"><b>New lead, 11:48 pm</b>Sam wants a quote for new lights. Evenings work best.</p>
+                <p class="proof-tag">Example of the email you get</p>
+              </div>
+            </div>
+          </li>
+          <li class="panel">
+            <h3 class="mega">Your leads in one place</h3>
+            <div>
+              <p>
+                The form emails you and adds a row to <b>your spreadsheet</b>.
+                You can see who wrote, what they need, how they found you and
+                who still needs a call back. Try it right here.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="catch">
+          <div class="catch-form">
+            <h3 class="mock-title">Try it: be the customer</h3>
+            <label for="lead-name">Your name</label>
+            <input id="lead-name" type="text" maxlength="20" value="Sam" autocomplete="off" />
+            <fieldset>
+              <legend>What do you need?</legend>
+              <div class="picks">
+                <label><input type="radio" name="lead-need" value="Repair" checked /><span>Repair</span></label>
+                <label><input type="radio" name="lead-need" value="Install" /><span>Install</span></label>
+                <label><input type="radio" name="lead-need" value="Quote" /><span>Quote</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>How did you find us?</legend>
+              <div class="picks">
+                <label><input type="radio" name="lead-from" value="Google" checked /><span>Google</span></label>
+                <label><input type="radio" name="lead-from" value="AI" /><span>AI</span></label>
+                <label><input type="radio" name="lead-from" value="Friend" /><span>Friend</span></label>
+              </div>
+            </fieldset>
+            <button type="button" class="badge" id="lead-go">Send</button>
+          </div>
+          <div class="catch-sheet">
+            <p class="sheet-bar"><b>Your leads</b><span id="lead-said" role="status">Example leads</span></p>
+            <table>
+              <thead><tr><th scope="col">Name</th><th scope="col">Needs</th><th scope="col">From</th><th scope="col">Status</th></tr></thead>
+              <tbody id="lead-rows">
+                <tr><td>Priya</td><td>Quote</td><td>Google</td><td><button type="button" class="tag">Call back</button></td></tr>
+                <tr><td>Marc</td><td>Repair</td><td>Friend</td><td><button type="button" class="tag tag-won">Booked</button></td></tr>
+                <tr><td>Dana</td><td>Install</td><td>AI</td><td><button type="button" class="tag tag-won">Booked</button></td></tr>
+              </tbody>
+            </table>
+            <p class="sheet-note"><b>Tap a status to change it.</b> These people are made up, and nothing you type is sent or saved.</p>
+          </div>
+        </div>
+
+        <div class="why">
+          <h3 class="big">Do you really need a website?</h3>
+          <div>
+            <p class="copy">
+              If you want new customers, most likely yes. A Facebook page mostly
+              reaches people who already know you. Someone new searches, compares
+              two or three businesses and contacts the one that looks right.
+            </p>
+            <p class="copy">
+              I can't promise you a number of leads, and I'd be careful with
+              anyone who does. What I can do is show you where your leads come
+              from.
+            </p>
+            <a class="badge" href="https://cruz-portfolio.cruzplamondon.workers.dev/contact?need=customers">Ask me about getting customers</a>
+            <a class="link" href="work.html#leads">See how Modern Circuit's leads work</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="cms" class="cms band night">
+        <div class="cms-top">
+          <h2 class="giant">Run your own website</h2>
+          <p class="cms-what">
+            It's called a <b>CMS</b>. That's a private page where you change
+            your website yourself. No code, and no waiting for me.
+          </p>
+        </div>
+        <div class="edit">
+          <div class="edit-panel">
+            <p class="mock-title">Try it: your private page</p>
+            <fieldset>
+              <legend>Pick a photo</legend>
+              <div class="thumbs">
+                <label><input type="radio" name="pic" value="images/yard-before.svg" aria-label="Yard before the job" /><img class="shot-pic" src="images/yard-before.svg" width="800" height="600" loading="lazy" alt="" /></label>
+                <label><input type="radio" name="pic" value="images/yard-after.svg" aria-label="Yard after the job" checked /><img class="shot-pic" src="images/yard-after.svg" width="800" height="600" loading="lazy" alt="" /></label>
+                <label><input type="radio" name="pic" value="images/yard-snow.svg" aria-label="Snow cleared from the driveway" /><img class="shot-pic" src="images/yard-snow.svg" width="800" height="600" loading="lazy" alt="" /></label>
+              </div>
+            </fieldset>
+            <label for="edit-text">Add a review</label>
+            <textarea id="edit-text" rows="2" maxlength="90">On time, friendly and tidy. We'd call them again.</textarea>
+            <button type="button" class="badge" id="edit-go">Publish</button>
+          </div>
+          <div class="edit-live" aria-live="polite">
+            <p class="live-bar">Your website</p>
+            <img class="shot-pic" id="live-pic" src="images/yard-before.svg" width="800" height="600" loading="lazy" alt="" />
+            <span class="sr-only" id="live-said"></span>
+            <div class="live-words">
+              <p id="live-text">Press publish and your review shows up here.</p>
+              <p class="soft">Example review</p>
+            </div>
+          </div>
+        </div>
+        <p class="cms-what cms-after">
+          Only the people you choose can log in, and nothing changes on your
+          site until you press Publish.
+        </p>
+        <div class="can">
+          <div>
+            <h3 class="big">What you can change</h3>
+            <ul>
+              <li>Photos of your work</li>
+              <li>Customer reviews</li>
+              <li>Your services</li>
+              <li>News across the top of your site</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="big">What I look after</h3>
+            <ul>
+              <li>The design and layout</li>
+              <li>New pages and forms</li>
+              <li>Keeping the site online</li>
+              <li>A written guide, so you're never stuck</li>
+            </ul>
+          </div>
+        </div>
+        <a class="badge cms-ask" href="https://cruz-portfolio.cruzplamondon.workers.dev/contact?need=cms">Ask about running your own site</a>
+        <p class="cms-real">
+          The owner of Modern Circuit can add job photos, reviews and services this
+          way. <a class="link" href="work.html#cms">See how it works for them</a>
+        </p>
+      </section>
+
+      <section id="domain" class="domain band">
+        <h2 class="mega">Already have a Squarespace domain? Keep it.</h2>
+        <div>
+          <p class="domain-big">
+            I'll connect it to your new custom-coded website at no extra charge.
+          </p>
+          <p>
+            Your domain is your web address, like yourbusiness.ca. It stays in
+            your account and you keep paying the normal yearly renewal. You
+            usually won't need a Squarespace website plan as well.
+          </p>
+          <a class="badge" href="https://cruz-portfolio.cruzplamondon.workers.dev/contact?need=domain">Ask me about your domain</a>
+          <p class="domain-note">
+            I'll go over your email settings, any hosting cost and any
+            cancellation charge with you before you change anything. Bought your
+            domain somewhere else? I can usually connect that too.
+          </p>
+        </div>
+      </section>
+
+      <section id="services" class="band">
+        <div class="head">
+          <h2 class="mega">What I can build for you</h2>
+        </div>
+        <div class="builds">
+        <article class="new panel lift">
+          <div class="words">
+            <h3 class="big">A new website</h3>
+            <p class="copy">
+              For businesses that are just starting, or only have a Facebook
+              page. We work out which pages you need, and I help with the words
+              if you're stuck.
+            </p>
+            <p class="copy">
+              Then I design it to match your business, not a template that a
+              hundred other companies use. It works on phones, tablets and
+              computers, and customers can book or ask for a quote if you want
+              that.
+            </p>
+            <a class="badge" href="https://cruz-portfolio.cruzplamondon.workers.dev/contact?need=website">Ask about a new website</a>
+          </div>
+          <div class="set">
+            <div class="look-wall wall-bake look-bake"></div>
+            <div class="look-wall wall-cut look-cut"></div>
+            <div class="look-wall wall-yard look-yard"></div>
+            <div class="phone rise">
+              <div class="phone-body">
+                <div class="screen glass">
+                  <div class="island"></div>
+
+                  <div class="site s-bake look-bake" role="img" aria-label="Example bakery site: cream page, a loaf of bread and an order for pickup button">
+                    <div class="site-top"><span>Example Bakery</span><span class="burger"></span></div>
+                    <p class="site-h">Bread, baked this morning.</p>
+                    <svg viewBox="0 0 300 200"><use href="#scene-bread" /></svg>
+                    <span class="site-btn">Order for pickup</span>
+                    <p class="site-row"><span>Open today</span><span>7 to 5</span></p>
+                    <p class="site-row"><span>Find us</span><span>Map</span></p>
+                  </div>
+
+                  <div class="site s-cut look-cut" role="img" aria-label="Example barber site: dark page, barber pole stripes and a book a chair button">
+                    <div class="site-top"><span>Example Barber</span><span class="burger"></span></div>
+                    <p class="site-h">Sit down. Look sharp.</p>
+                    <div class="pole"></div>
+                    <p class="site-row"><span>Haircut</span><span>30 min</span></p>
+                    <p class="site-row"><span>Beard trim</span><span>15 min</span></p>
+                    <span class="site-btn">Book a chair</span>
+                  </div>
+
+                  <div class="site s-yard look-yard" role="img" aria-label="Example yard company site: green hills, a get a quote button and a call us button">
+                    <svg viewBox="0 0 300 630" preserveAspectRatio="xMidYMax slice">
+                      <circle cx="226" cy="236" r="34" fill="#fff3c4" />
+                      <path d="M0 330C60 280 120 296 170 318s90 10 130-22v340H0Z" fill="#9cc58d" />
+                      <path d="M0 380c70-44 150-30 300 8v250H0Z" fill="#6fa564" />
+                      <g fill="#2f6b41">
+                        <ellipse cx="52" cy="336" rx="24" ry="38" />
+                        <ellipse cx="88" cy="352" rx="17" ry="26" />
+                        <ellipse cx="258" cy="352" rx="20" ry="32" />
+                      </g>
+                      <path d="M0 452c90-50 190-46 300-14v200H0Z" fill="#3f8150" />
+                      <path d="M40 630c20-90 50-150 96-192l34-2c-40 50-60 110-66 194Zm130 0c0-80 10-140 34-190l32 4c-14 50-14 110-4 186Z" fill="#58995f" />
+                    </svg>
+                    <div class="site-top"><span>Example Yards</span><span class="burger"></span></div>
+                    <p class="site-h">A yard you want to sit in.</p>
+                    <div class="sheet">
+                      <span>Lawns, patios and planting</span>
+                      <span class="site-btn">Get a quote</span>
+                      <span class="site-btn">Call us</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <fieldset>
+            <legend>Tap one to see how different a site can look. These three are made up.</legend>
+            <div class="picks">
+              <label><input type="radio" name="look" id="look-bake" checked /><span>Bakery</span></label>
+              <label><input type="radio" name="look" id="look-cut" /><span>Barber</span></label>
+              <label><input type="radio" name="look" id="look-yard" /><span>Landscaper</span></label>
+            </div>
+            <div class="your-name" hidden>
+              <label for="your-name">Now put your business name on it</label>
+              <input id="your-name" type="text" maxlength="24" placeholder="Your business name" autocomplete="off" />
+            </div>
+          </fieldset>
+        </article>
+
+        <article class="redo panel lift">
+          <img src="images/building.webp" width="900" height="1600" loading="lazy" alt="" />
+          <div class="words">
+            <h3 class="big">A redesign</h3>
+            <p class="copy">
+              Is your site slow, dated or hard to use on a phone? I keep the good
+              photos, reviews and wording, and fix what gets in the way.
+            </p>
+            <a class="badge" href="https://cruz-portfolio.cruzplamondon.workers.dev/contact?need=redesign">Ask about a redesign</a>
+            <a class="link" href="#compare">See a before and after</a>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="fix">
+        <div class="fix-top band night">
+          <div class="head">
+            <h2 class="mega">What I can fix</h2>
+            <p class="lead">
+              <span hidden>Drag the red handle.</span> Each number is a problem I
+              explain below.
+            </p>
+          </div>
+        <div class="ba" id="compare">
+          <div class="ba-side ba-old" aria-hidden="true">
+            <div class="old-bar"><i class="pin">1</i>Untitled Document</div>
+            <div class="old-top"><b>WELCOME TO PRAIRIE DOG YARD CARE!!!</b><span>~ Best viewed on a desktop computer ~</span></div>
+            <div class="old-nav"><i class="pin">2</i><u>Home</u>|<u>About</u>|<u>About 2</u>|<u>Services</u>|<u>More services</u>|<u>Pictures</u>|<u>Pictures (old)</u>|<u>Links</u>|<u>Site map</u>|<u>Guestbook</u>|<u>Contact</u></div>
+            <div class="old-body">
+              <div>
+                <div class="old-box"><i class="pin">3</i><b>TO BOOK</b>Phone between 9 and 5 ONLY. If no answer please keep trying.</div>
+                <div class="old-box" style="background: #ffff66"><i class="pin">4</i><b>HOURS? PRICES?</b>Please call and ask.</div>
+                <div class="old-box"><b>LINKS</b><u style="color: #0000d0">Weather</u><br /><u style="color: #0000d0">My cousin's page</u><br /><u style="color: #551a8b">Free screensavers</u></div>
+                <div class="old-box" style="color: #00ff00; background: #000000">Visitor number 000412</div>
+              </div>
+              <div class="old-main">
+                <div class="old-box"><i class="pin">5</i><div class="old-pic">[ picture1.bmp not found ]</div></div>
+                <div class="old-box">Welcome to our web site. We do lawns and yards and snow and also cleanups and hedges and eavestroughs and many other jobs too, please see the Services page and also the More Services page for a list of the services that we do. If you do not see it on the list please ask as we may still do it. We are a yard care company and we care about yards. We also do snow in winter only. Click <u style="color: #0000d0">HERE</u> to read more about our company or click <u style="color: #0000d0">HERE</u> for the site map.</div>
+                <div class="old-box" style="color: #b00000; background: #ffe0f0; text-align: center"><i class="pin">6</i><b>** NEW! SPRING SPECIAL 2009 **</b>Ask for details. Offer ends May 2009.</div>
+                <div class="old-box">This page is under construction. Please check back soon for more pictures and also a page about hedges. Last updated a long time ago.</div>
+                <div class="old-box"><div class="old-pic">[ truck_final2.bmp not found ]</div></div>
+              </div>
+            </div>
+            <span class="ba-tag">Before</span>
+          </div>
+          <div class="ba-side ba-new" aria-hidden="true">
+            <div class="new-bar"><i class="pin">1</i><span>Yard care in Winnipeg</span></div>
+            <div class="new-note"><i class="pin">6</i>Snow clearing spots are open</div>
+            <div class="new-nav"><b>Prairie Dog<br />Yard Care</b><span>Services</span><span>Photos</span><span>Reviews</span><em class="new-btn"><i class="pin">2</i>Tap to call</em></div>
+            <div class="new-main">
+              <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><use href="#scene-yard" /></svg>
+              <div class="new-words">
+                <strong>Your yard, looked after.</strong>
+                <p>Lawns in summer, snow in winter.</p>
+                <em class="new-btn alt"><i class="pin">3</i>Get a quote, day or night</em>
+                <div class="new-review"><i class="pin">5</i>&ldquo;On time, and the lawn has never looked better.&rdquo;<small>Example review</small></div>
+              </div>
+            </div>
+            <div class="new-facts"><div><b>Hours</b>Mon to Sat, 8 to 6</div><div><b>Areas</b>All of Winnipeg</div><div><i class="pin">4</i><b>Prices</b>Visits from $45</div></div>
+            <span class="ba-tag">After</span>
+          </div>
+          <input class="ba-range" type="range" min="0" max="100" value="50" autocomplete="off" aria-label="Compare the old example website with the new one" aria-valuetext="Half old, half new" />
+          <div class="ba-grip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" /></svg></div>
+        </div>
+        <div class="ba-foot">
+          <p>I made up Prairie Dog Yard Care to show the difference.</p>
+          <div hidden><button type="button" data-to="100">Show old</button><button type="button" data-to="0">Show new</button></div>
+        </div>
+        </div>
+        <div class="faults band">
+          <h3 class="mega bar">Does this sound like your business?</h3>
+          <ul class="troubles" role="list">
+            <li class="lift">
+              <div class="pic p-find" data-play aria-hidden="true">
+                <p class="pop find-box" style="--i: 0">yard care near me</p>
+                <p class="pop" style="--i: 1">Another company</p>
+                <p class="pop" style="--i: 2">Someone across town</p>
+                <p class="pop find-no" style="--i: 3">Your business? Not here.</p>
+              </div>
+              <div class="trouble">
+                <i class="pin" aria-hidden="true">1</i>
+                <h4 class="small">Nobody can find you online</h4>
+                <p class="copy">
+                  Customers go with whoever they find first. I build you a site
+                  Google can read, that says what you do and where you work.
+                </p>
+              </div>
+            </li>
+            <li class="lift">
+              <div class="pic p-tiny" data-play aria-hidden="true">
+                <div class="phone rise"><div class="phone-body"><div class="screen glass">
+                  <div class="island"></div>
+                  <div class="tiny"><b>WELCOME TO OUR WEB SITE!!!</b><u>Home</u> | <u>About</u> | <u>About 2</u> | <u>Services</u> | <u>More services</u> | <u>Pictures</u> | <u>Links</u> | <u>Site map</u> | <u>Contact</u><p>We do lawns and yards and snow and also cleanups and hedges and eavestroughs and many other jobs too, please see the Services page and also the More Services page for a list of the services that we do. If you do not see it on the list please ask as we may still do it.</p><p>To book please phone between 9 and 5 only. If there is no answer please keep trying. Click <u>HERE</u> to read more about our company or click <u>HERE</u> for the site map.</p></div>
+                </div></div></div>
+              </div>
+              <div class="trouble">
+                <i class="pin" aria-hidden="true">2</i>
+                <h4 class="small">Your site is a pain on a phone</h4>
+                <p class="copy">
+                  Tiny text and hard-to-tap buttons make people leave. I build for
+                  phones first, so nobody has to zoom in.
+                </p>
+              </div>
+            </li>
+            <li class="tall lift">
+              <div class="pic p-form">
+                <div class="ask" data-play role="img" aria-label="Example: a customer fills in a short booking form on your website, and you get the request as an email">
+                  <div class="ask-form">
+                    <p class="ask-who">Your customer fills this in</p>
+                    <p class="mock-title">Book a visit</p>
+                    <p class="mock-label">Your name</p>
+                    <p class="mock-field"><span class="typed">Example Customer</span></p>
+                    <p class="mock-label">What do you need?</p>
+                    <p class="mock-chips"><span class="on">Repair</span><span>Install</span></p>
+                    <p class="mock-label">When suits you?</p>
+                    <p class="mock-field"><span class="typed typed-2">Thursday morning</span></p>
+                  </div>
+                  <div class="ask-mail">
+                    <p class="ask-who">You get this email</p>
+                    <p class="mail-h">New booking request</p>
+                    <p>Example Customer needs a repair. Thursday morning works best.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="trouble">
+                <i class="pin" aria-hidden="true">3</i>
+                <h4 class="small">You miss customers while you work</h4>
+                <p class="copy">
+                  You can't pick up on a job. A form takes the details, and
+                  they're in your email when you're done.
+                </p>
+              </div>
+            </li>
+            <li class="lift">
+              <div class="pic p-asks" data-play aria-hidden="true">
+                <p class="pop" style="--i: 0">Are you open Sunday?</p>
+                <p class="pop" style="--i: 1">How much is it?</p>
+                <p class="pop" style="--i: 2">Do you come to Transcona?</p>
+                <p class="pop" style="--i: 3">What time do you close?</p>
+              </div>
+              <div class="trouble">
+                <i class="pin" aria-hidden="true">4</i>
+                <h4 class="small">You answer the same questions all day</h4>
+                <p class="copy">
+                  Your hours, your prices, the areas you cover. I put the answers
+                  where people look first.
+                </p>
+              </div>
+            </li>
+            <li class="lift">
+              <div class="pic p-trust" data-play aria-hidden="true">
+                <p class="pop blank-pic" style="--i: 0">No photos yet</p>
+                <p class="pop blank-pic" style="--i: 1">No photos yet</p>
+                <p class="pop blank-row" style="--i: 2">No reviews yet</p>
+              </div>
+              <div class="trouble">
+                <i class="pin" aria-hidden="true">5</i>
+                <h4 class="small">People aren't sure they can trust you</h4>
+                <p class="copy">
+                  New customers look you up before they call. I put your real
+                  photos, reviews and qualifications up front.
+                </p>
+              </div>
+            </li>
+            <li class="wide lift">
+              <div class="pic p-old" data-play aria-hidden="true">
+                <p class="pop old-sign" style="--i: 0"><b>** NEW! SPRING SPECIAL 2009 **</b>Offer ends May 2009</p>
+                <p class="pop old-foot" style="--i: 1">This page is under construction</p>
+              </div>
+              <div class="trouble">
+                <i class="pin" aria-hidden="true">6</i>
+                <h4 class="small">Your website is stuck in the past</h4>
+                <p class="copy">
+                  Old photos, old prices, no easy way to change them. I bring it up
+                  to date, and then you can update it yourself.
+                </p>
+              </div>
+            </li>
+            <li class="other">
+              <h4 class="big">Something else?</h4>
+              <a class="badge" href="https://cruz-portfolio.cruzplamondon.workers.dev/contact">Tell me what's not working</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="more-work" class="work band night">
+        <div class="head">
+          <h2 class="mega">More of my work</h2>
+        </div>
+        <div class="jobs">
+        <article>
+          <a class="stage" href="https://cruz-in.github.io/the-cable-run/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <div class="monitor rise">
+              <div class="bezel"><div class="screen glass"><img src="images/work-cable-guide.webp" width="1262" height="789" alt="" loading="lazy" /></div></div>
+              <div class="neck"></div>
+              <div class="foot"></div>
+            </div>
+          </a>
+          <div class="words">
+            <p class="kind">School project</p>
+            <h3 class="big">The Cable Field Guide</h3>
+            <p class="copy">
+              A guide to the cables that run the internet. A 3D cable changes as
+              you scroll, from copper to glass to wireless. You can wire a plug
+              yourself in a small game, then take an eight-question quiz to see
+              what stuck.
+            </p>
+            <a class="link" href="https://cruz-in.github.io/the-cable-run/" target="_blank" rel="noopener">Open the field guide</a>
+          </div>
+        </article>
+        <article>
+          <a class="stage" href="https://cruz-in.github.io/treaty-one-project/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <div class="tilt rise">
+              <div class="tablet"><div class="slab"><div class="screen glass"><img src="images/work-treaty-1.webp" width="1262" height="789" alt="" loading="lazy" /></div></div></div>
+            </div>
+          </a>
+          <div class="words">
+            <p class="kind">School project</p>
+            <h3 class="big">Treaty 1</h3>
+            <p class="copy">
+              The story of Manitoba's first Numbered Treaty, written for young
+              people. It covers the 1871 negotiations, the promises that were
+              left out of the written treaty, and what it means today. You can
+              search it, and two of its three pages end with a short quiz.
+            </p>
+            <a class="link" href="https://cruz-in.github.io/treaty-one-project/" target="_blank" rel="noopener">Open Treaty 1</a>
+          </div>
+        </article>
+        </div>
+        <div class="actions">
+          <a class="badge" href="https://cruz-portfolio.cruzplamondon.workers.dev/contact">Start a project</a>
+          <a class="link" href="work.html">See every website I've built</a>
+        </div>
+      </section>
+
+      <section id="process" class="how band">
+        <div class="head">
+          <h2 class="mega">How it works</h2>
+          <p class="lead">Follow one website from the first message to launch day. The bakery is made up.</p>
+        </div>
+        <ol class="steps" role="list">
+          <li>
+            <div class="stage" data-play aria-hidden="true">
+              <div class="phone rise"><div class="phone-body"><div class="screen glass">
+                  <div class="island"></div>
+                  <div class="chat">
+                    <p class="chat-top">Cruz</p>
+                    <p class="you pop" style="--i: 0">Hi Cruz, I run a bakery and only have a Facebook page.</p>
+                    <p class="pop" style="--i: 2">Nice to meet you. What do customers ask you most?</p>
+                    <p class="you pop" style="--i: 4">If we're open, and if they can order ahead.</p>
+                  </div>
+              </div></div></div>
+            </div>
+            <h3 class="small">We talk</h3>
+            <p>
+              Send me a message and tell me about your business. We talk about
+              who your customers are, what they ask you most, and what you want
+              the website to do. It helps if you can show me a site you like and
+              one you don't.
+            </p>
+          </li>
+          <li>
+            <div class="stage" data-play aria-hidden="true">
+              <div class="phone rise"><div class="phone-body"><div class="screen glass">
+                  <div class="island"></div>
+                  <div class="plan">
+                    <p class="plan-h">Your plan</p>
+                    <p class="pop" style="--i: 0">Home</p>
+                    <p class="pop" style="--i: 1">Menu</p>
+                    <p class="pop" style="--i: 2">Order ahead</p>
+                    <p class="pop" style="--i: 3">Find us</p>
+                    <p class="plan-sum"><span>Price and date</span><span>In writing</span></p>
+                    <span class="site-btn pop" style="--i: 5">Yes, go ahead</span>
+                  </div>
+              </div></div></div>
+            </div>
+            <h3 class="small">I make a plan and a price</h3>
+            <p>
+              I write down which pages you need, what goes on each one, what it
+              costs and how long it takes. You read it and ask questions. I
+              don't start building until you say yes.
+            </p>
+          </li>
+          <li>
+            <div class="stage" data-play aria-hidden="true">
+              <div class="phone rise"><div class="phone-body"><div class="screen glass">
+                  <div class="island"></div>
+                  <div class="site s-bake draft">
+                    <div class="site-top"><span>Example Bakery</span><span class="burger"></span></div>
+                    <p class="site-h">Bread, baked this morning.</p>
+                    <div class="todo"><svg viewBox="0 0 300 200"><use href="#scene-bread" /></svg></div>
+                    <p class="note pop" style="--i: 3">Can the bread be bigger?</p>
+                  </div>
+              </div></div></div>
+            </div>
+            <h3 class="small">I build it</h3>
+            <p>
+              I send you a private link so you can open the site on your own
+              phone while I'm working on it. You tell me what feels wrong and I
+              change it. You see it take shape, so there are no surprises at the
+              end.
+            </p>
+          </li>
+          <li>
+            <div class="stage" data-play aria-hidden="true">
+              <div class="phone rise"><div class="phone-body"><div class="screen glass">
+                  <div class="island"></div>
+                  <div class="site s-bake">
+                    <div class="site-top"><span>Example Bakery</span><span class="burger"></span></div>
+                    <p class="site-h">Bread, baked this morning.</p>
+                    <svg viewBox="0 0 300 200"><use href="#scene-bread" /></svg>
+                    <span class="site-btn">Order for pickup</span>
+                  </div>
+                  <p class="ping pop" style="--i: 4"><b>New order from your website</b>Two loaves for Friday, please.</p>
+              </div></div></div>
+            </div>
+            <h3 class="small">We launch</h3>
+            <p>
+              I put the site online and we test it together: every page, every
+              button and a real message through the form. I show you how to make
+              your own updates, and I'm around afterwards if you need something.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="end end-home night">
+        <img class="city" src="images/winnipeg.webp" width="720" height="1080" loading="lazy" alt="" />
+        <h2>Let's build <em>yours.</em></h2>
+        <div class="end-words">
+          <p>Send me a message and tell me about your business.</p>
+          <a href="https://cruz-portfolio.cruzplamondon.workers.dev/contact" class="badge">Start a project</a>
+        </div>
+        <div class="laptop rise end-laptop" aria-hidden="true">
+          <div class="lid">
+            <div class="screen glass blank">
+              <p class="address">your business name</p>
+              <p class="here">Your website<br />goes here</p>
+            </div>
+          </div>
+          <div class="deck"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="foot-name">Cruz Plamondon</p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="index.html"><span>Home</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><small>Who I am, what I build and how it works.</small></a>
+        <a href="work.html"><span>Work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" /></svg><small>Every website I've built, and what I did for each one.</small></a>
+        <a href="philosophy.html"><span>About</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg><small>More about me and how I think about websites.</small></a>
+        <a href="https://cruz-portfolio.cruzplamondon.workers.dev/contact"><span>Contact</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" /></svg><small>Send me a message about your business.</small></a>
+      </nav>
+      <div class="foot-last">
+        <div>
+          <p>Websites for small businesses in Winnipeg, Manitoba.</p>
+          <p><a href="https://github.com/cruz-in" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="#">Back to top</a></p>
+          <p>&copy; 2026 Cruz Plamondon</p>
+        </div>
+        <p class="foot-open">New projects <em>open.</em></p>
+      </div>
+    </footer>
+
+    <script src="JavaScripts/searchData.js"></script>
+    <script src="JavaScripts/scripts.js"></script>
+    <script>
+      /* Before and after. Without JavaScript it stays half and half. */
+      const ba = document.querySelector(".ba");
+      const range = ba.querySelector("input");
+      const show = () => {
+        const v = Math.round(range.value);
+        ba.style.setProperty("--v", range.value / 100);
+        range.setAttribute("aria-valuetext", `${v}% old site, ${100 - v}% new site`);
+      };
+      const slideTo = (to) => {
+        const from = +range.value;
+        const start = performance.now();
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const step = (now) => {
+          const t = still ? 1 : Math.min(1, Math.max(0, (now - start) / 700));
+          range.value = from + (to - from) * (1 - (1 - t) ** 3);
+          show();
+          if (t < 1) frame = requestAnimationFrame(step);
+        };
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(step);
+      };
+      let frame = 0;
+      let touched = false; // once someone uses the slider, it never moves on its own
+      let grab = null;
+      range.addEventListener("input", show);
+      for (const use of ["pointerdown", "keydown"])
+        range.addEventListener(use, () => {
+          touched = true;
+          cancelAnimationFrame(frame);
+        });
+      // iPhones only move a slider by its handle. This lets a finger drag from
+      // anywhere on the picture.
+      range.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "touch") return;
+        grab ??= { x: e.clientX, v: +range.value };
+        range.value = grab.v + ((e.clientX - grab.x) / range.offsetWidth) * 100;
+        show();
+      });
+      for (const end of ["pointerup", "pointercancel"])
+        range.addEventListener(end, () => (grab = null));
+      document.querySelectorAll("[data-to]").forEach((button) =>
+        button.addEventListener("click", () => {
+          touched = true;
+          slideTo(+button.dataset.to);
+        }),
+      );
+      document.querySelectorAll("#fix [hidden]").forEach((el) => (el.hidden = false));
+      // Starts on the old site, then wipes to the new one the first time you see it.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        range.value = 90;
+        new IntersectionObserver(
+          ([entry], watcher) => {
+            if (!entry.isIntersecting) return;
+            watcher.disconnect();
+            setTimeout(() => touched || slideTo(15), 1400);
+          },
+          { threshold: 0.5 },
+        ).observe(ba);
+      }
+      show();
+
+      /* Lead example: the form adds a row to the spreadsheet. Nothing is sent. */
+      const rows = document.getElementById("lead-rows");
+      document.getElementById("lead-go").addEventListener("click", () => {
+        const picked = (name) =>
+          document.querySelector(`input[name="${name}"]:checked`).value;
+        const name = document.getElementById("lead-name").value.trim() || "No name";
+        const row = rows.insertRow(0);
+        row.className = "is-new";
+        for (const text of [name, picked("lead-need"), picked("lead-from")])
+          row.insertCell().textContent = text;
+        const tag = document.createElement("button");
+        tag.type = "button";
+        tag.className = "tag tag-new";
+        tag.textContent = "New";
+        row.insertCell().append(tag);
+        if (rows.rows.length > 5) rows.deleteRow(-1);
+        document.getElementById("lead-said").textContent = `New lead: ${name}`;
+      });
+
+      const steps = { New: ["Call back", "tag"], "Call back": ["Booked", "tag tag-won"], Booked: ["New", "tag tag-new"] };
+      rows.addEventListener("click", ({ target }) => {
+        if (!target.matches(".tag")) return;
+        [target.textContent, target.className] = steps[target.textContent];
+        document.getElementById("lead-said").textContent =
+          `${target.closest("tr").cells[0].textContent}: ${target.textContent}`;
+      });
+
+      /* Your business name on the example sites, and carried to the form. */
+      const yourName = document.getElementById("your-name");
+      const signs = [...document.querySelectorAll("#services .site-top > :first-child, .end-laptop .address")];
+      const examples = signs.map((sign) => sign.textContent);
+      yourName.parentElement.hidden = false;
+      yourName.addEventListener("input", () => {
+        const name = yourName.value.trim();
+        signs.forEach((sign, i) => (sign.textContent = name || examples[i]));
+        try {
+          sessionStorage.setItem("business", name);
+        } catch {} // storage switched off: the form just starts empty
+      });
+
+      /* Photo and review example. Nothing is saved or sent. */
+      const live = document.querySelector(".edit-live");
+      document.getElementById("edit-go").addEventListener("click", () => {
+        const words = document.getElementById("edit-text").value.trim();
+        const pic = document.querySelector('input[name="pic"]:checked');
+        document.getElementById("live-pic").src = pic.value;
+        document.getElementById("live-said").textContent = `Photo: ${pic.ariaLabel}`;
+        document.getElementById("live-text").textContent =
+          words || "Write a review first, then press publish.";
+        live.classList.remove("is-new");
+        void live.offsetWidth; // restart the reveal
+        live.classList.add("is-new");
+      });
+    </script>
+  </body>
+</html>

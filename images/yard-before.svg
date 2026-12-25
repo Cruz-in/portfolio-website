@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="sky-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c3c9"/><stop offset="1" stop-color="#e4e3da"/></linearGradient></defs>
+          <path fill="url(#sky-day)" d="M0 0h800v400H0z" />
+          <circle cx="640" cy="130" r="58" fill="#e8892f" />
+          <path fill="#a9bf86" d="M0 330c150-70 270-60 420-20s260 0 380-50v170H0z" />
+          <g fill="#2c5a3f"><circle cx="560" cy="290" r="82" /><circle cx="650" cy="310" r="66" /><circle cx="60" cy="280" r="90" /></g>
+          <path fill="#5b3a26" d="M552 330h18v90h-18zM52 340h18v80H52z" />
+          <path fill="#fff8ea" d="M150 230h310v190H150z" /><path fill="#eadbc0" d="M390 230h70v190h-70z" />
+          <path fill="#a8432b" d="M120 236 270 110h130l100 126z" /><path fill="#8a3420" d="M400 110l100 126H390z" />
+          <path fill="#12372a" d="M300 310h60v110h-60z" /><circle cx="348" cy="368" r="5" fill="#f2b04a" />
+          <path fill="#a9d0d6" d="M180 280h84v68h-84z" /><path stroke="#fff8ea" stroke-width="7" d="M222 280v68M180 314h84" />
+          <path fill="#1d4a34" d="M140 392h140v36H140zM374 392h110v36H374z" />
+          <path fill="#a39a5a" d="M0 412h800v188H0z" />
+          <path fill="#958b4c" d="M0 470 200 412h80L60 600H0zM210 600 380 412h70L420 600zM580 600 540 412h70l180 188zM800 540 690 412h70l40 26z" />
+          <path fill="#b3a27c" d="M302 420h56l-40 180H190z" />
+<g fill="#6f7a35"><path d="M40 470l-14-46 20 30 8-52 10 50 22-32-14 50z"/><path d="M150 560l-14-46 20 30 8-52 10 50 22-32-14 50z"/><path d="M420 480l-14-46 20 30 8-52 10 50 22-32-14 50z"/><path d="M520 570l-14-46 20 30 8-52 10 50 22-32-14 50z"/><path d="M620 480l-14-46 20 30 8-52 10 50 22-32-14 50z"/><path d="M720 560l-14-46 20 30 8-52 10 50 22-32-14 50z"/><path d="M330 590l-14-46 20 30 8-52 10 50 22-32-14 50z"/><path d="M690 450l-14-46 20 30 8-52 10 50 22-32-14 50z"/><path d="M480 440l-14-46 20 30 8-52 10 50 22-32-14 50z"/></g>
+<path fill="#6b6152" d="M560 520h120l-20-40h-70z"/>
+</svg>

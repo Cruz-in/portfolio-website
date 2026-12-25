@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="robots" content="noindex" />
+    <title>Just for fun | Cruz Plamondon</title>
+
+    <link rel="preload" href="fonts/bebas.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="stylesheets/main.css" />
+
+    <style>
+      .full {
+        height: 100vh;
+        padding: 0;
+        overflow: hidden;
+      }
+      .full canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: crosshair;
+        touch-action: none;
+      }
+      .full h1,
+      .full .badge {
+        position: absolute;
+        left: var(--gutter);
+      }
+      .full h1 {
+        top: 4rem;
+        pointer-events: none;
+      }
+      .full .badge {
+        bottom: 4rem;
+      }
+    </style>
+  </head>
+  <body class="full night">
+    <canvas id="fluid-fullscreen" style="--accent: #d93829"></canvas>
+    <h1 class="mega">Move<br />around</h1>
+    <a href="demos.html" class="badge">Go back</a>
+
+    <script src="JavaScripts/scripts.js"></script>
+  </body>
+</html>

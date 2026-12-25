@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cruz-portfolio.cruzplamondon.workers.dev/sitemap.xml
