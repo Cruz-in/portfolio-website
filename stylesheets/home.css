@@ -218,7 +218,7 @@ body:has(.strip-pause :checked) .hero-phone::after {
   vector-effect: non-scaling-stroke;
 }
 /* Two notes beside the phone. They only show where there's room for them. */
-.pop {
+.hero-note {
   position: absolute;
   z-index: 1;
   display: none;
@@ -232,15 +232,15 @@ body:has(.strip-pause :checked) .hero-phone::after {
   line-height: 1.4;
   animation: rise 0.8s calc(var(--wait) + 2.7s) var(--ease) backwards;
 }
-.pop b,
-.pop small {
+.hero-note b,
+.hero-note small {
   display: block;
 }
-.pop small {
+.hero-note small {
   color: #5a5a5a;
   font-size: 1.3rem;
 }
-.pop-reply {
+.hero-note-reply {
   animation-delay: calc(var(--wait) + 2.9s);
 }
 @media (min-width: 901px) {
@@ -252,14 +252,14 @@ body:has(.strip-pause :checked) .hero-phone::after {
   }
 }
 @media (min-width: 1361px) {
-  .pop {
+  .hero-note {
     display: block;
   }
-  .pop-lead {
+  .hero-note-lead {
     top: 28.5%; /* over the empty side of the Online card */
     right: 2.4rem;
   }
-  .pop-reply {
+  .hero-note-reply {
     bottom: 17%;
     left: -5.2rem; /* clear of the numbers on the screen */
   }
@@ -701,6 +701,121 @@ body:has(.strip-pause :checked) .hero-phone::after {
   max-width: 60ch;
   margin-top: 4rem;
   font-size: 1.8rem;
+}
+
+/* --- CLIENT DASHBOARD --- same colours in light and dark, like the phone at the top */
+.hq {
+  overflow: hidden;
+  color: #2b2b2b;
+  background: #ddcfc6;
+  border: 1px solid #8a807a;
+  border-radius: var(--round);
+  font-size: 1.6rem;
+}
+.hq-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 1.4rem 2.4rem;
+  color: #eaddd5;
+  background: #212529;
+}
+.hq-bar b {
+  font: 400 2.8rem/1 "Bebas Neue", sans-serif;
+}
+.hq-cards {
+  display: grid;
+  gap: 1.6rem;
+  padding: 1.6rem;
+}
+.hq-cards > div {
+  padding: 2.4rem;
+  background: #f4eee9;
+  border: 1px solid #b9aca3;
+}
+.hq-cards h3 {
+  font: 700 1.5rem/1.3 "Inter", sans-serif;
+  text-transform: none;
+}
+.hq-cards > .hq-dark {
+  color: #eaddd5;
+  background: #212529;
+  border: 0;
+  border-top: 5px solid var(--red);
+}
+.hq-n {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 1rem 0;
+  font: 400 5.6rem/1 "Bebas Neue", sans-serif;
+}
+.hq-n small {
+  font: 500 1.6rem/1 "Inter", sans-serif;
+}
+.hq-n i {
+  align-self: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  background: #4ade80;
+  border-radius: 50%;
+}
+.hq-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  background: linear-gradient(var(--red), var(--red)) 0 100% / var(--w) 3px no-repeat;
+}
+.hq-you,
+.hq-me {
+  width: fit-content;
+  margin-top: 1.2rem;
+  padding: 1.2rem 1.6rem;
+  background: #ddcfc6;
+  border-radius: 1.6rem 1.6rem 1.6rem 0;
+}
+.hq-me {
+  margin-left: auto;
+  color: #eaddd5;
+  background: #212529;
+  border-radius: 1.6rem 1.6rem 0;
+}
+.hq :is(.hq-you, .hq-me) b {
+  display: block;
+}
+.hq-cards > .hq-wait {
+  border-left: 5px solid var(--red);
+}
+.hq-wait p {
+  margin-top: 1rem;
+  font-size: 2rem;
+  font-weight: 600;
+}
+.hq-free {
+  margin-top: 4.8rem;
+  font-family: "Bebas Neue", sans-serif;
+  line-height: 1;
+  text-transform: uppercase;
+}
+@media (max-width: 900px) {
+  .hq-row {
+    display: none; /* keeps the example short on phones */
+  }
+  .hq-cards > div {
+    padding: 1.6rem;
+  }
+}
+@media (min-width: 901px) {
+  .hq-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.4rem;
+    padding: 2.4rem;
+  }
+  .hq-wide {
+    grid-column: span 2;
+  }
 }
 
 /* --- KEEP YOUR DOMAIN --- */

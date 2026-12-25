@@ -1,5 +1,11 @@
 const searchData = [
   {
+    title: "Your client dashboard",
+    url: "index.html#dashboard",
+    category: "Home",
+    keywords: ["dashboard", "portal", "login", "visitors", "leads", "requests", "stats"],
+  },
+  {
     title: "Start a project",
     url: "contact.html",
     category: "Contact",
