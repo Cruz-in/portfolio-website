@@ -966,6 +966,17 @@ html.dark-mode :is(.puck, .knob) {
 .floor .actions {
   margin-top: 1.8rem;
 }
+.floor .floor-proof {
+  max-width: none;
+  margin-top: 1.6rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.floor-proof a {
+  padding: 1rem 0; /* easier to tap */
+  white-space: nowrap;
+}
 .wall {
   position: relative;
   flex: 1;
@@ -1288,6 +1299,16 @@ html.dark-mode :is(.puck, .knob) {
 .about .lead {
   margin: 2.8rem 0;
 }
+.about h3 {
+  margin: 4rem 0 1.4rem;
+}
+.about li {
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--line);
+}
+.about ul {
+  list-style: none;
+}
 .about-pic {
   border-radius: var(--round);
   width: 100%;
@@ -1301,8 +1322,7 @@ html.dark-mode :is(.puck, .knob) {
   display: grid;
   gap: 4rem;
 }
-.tenets section,
-.points > * {
+.tenets section {
   padding-top: 2.4rem;
   border-top: 1px solid var(--line);
 }

@@ -617,8 +617,8 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       el.style.setProperty("--n", row.indexOf(el) % 4);
       arrivals.observe(el);
     });
-  comeIn(".head > *, .who > :not(.points, .facts), .bar, .name, .about > *, .end > h2, .catch, .why, .cms-top > *, .cms .edit, .cms-real, .domain > *, .end-words, .foot-name, .foot-open");
-  comeIn(".builds > *, .troubles > li, .facts > li, .parts > li, .can > div, .points > li, .steps > li, .tenets > section, .foot-links > a, .case, .demo-card, .lead-job .stage, .jobs > article, .project > .stage", "enter-box");
+  comeIn(".head > *, .who > *, .name, .about > *, .end > h2, .catch, .why, .cms-top > *, .cms .edit, .cms-real, .domain > *, .end-words, .foot-name, .foot-open");
+  comeIn(".builds > *, .troubles > li, .parts > li, .can > div, .steps > li, .tenets > section, .foot-links > a, .case, .demo-card, .lead-job .stage, .jobs > article, .project > .stage", "enter-box");
   comeIn(".shot, .about-pic", "enter-pic");
   const devices = play(0);
   document.querySelectorAll(".rise").forEach((el) => devices.observe(el));

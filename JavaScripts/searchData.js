@@ -42,7 +42,7 @@ const searchData = [
     keywords: ["history", "manitoba", "treaty"],
   },
   {
-    title: "Who I am",
+    title: "Who you'd work with",
     url: "index.html#about",
     category: "Home",
     keywords: ["about", "who", "cruz", "winnipeg", "student"],
@@ -72,10 +72,22 @@ const searchData = [
     keywords: ["services", "website", "redesign", "booking", "forms", "photos", "reviews"],
   },
   {
-    title: "What I can fix",
+    title: "Does this sound like your business?",
     url: "index.html#fix",
     category: "Home",
     keywords: ["fix", "improve", "problem", "slow", "old", "phone", "google", "trust"],
+  },
+  {
+    title: "Is this right for you?",
+    url: "index.html#fit",
+    category: "Home",
+    keywords: ["fit", "right", "small business", "who for"],
+  },
+  {
+    title: "My promise",
+    url: "index.html#promise",
+    category: "Home",
+    keywords: ["promise", "price", "trust", "honest", "guarantee"],
   },
   {
     title: "How it works",

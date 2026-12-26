@@ -286,26 +286,6 @@ body:has(.strip-pause :checked) .hero-phone::after {
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-.facts {
-  display: grid;
-  gap: 2rem;
-  margin-top: 4.8rem;
-  list-style: none;
-}
-.facts li {
-  display: flex;
-  gap: 1.4rem;
-  align-items: center;
-}
-.facts svg {
-  box-sizing: content-box;
-  padding: 1.2rem;
-  background: #17191c;
-}
-.facts b {
-  display: block;
-  font-size: 1.8rem;
-}
 :is(.who, .domain) ::selection {
   background: #050505;
 }
@@ -340,9 +320,6 @@ body:has(.strip-pause :checked) .hero-phone::after {
 .line-short i,
 .line .accent-dot {
   color: var(--accent);
-}
-.facts a {
-  padding: 1rem 0;
 }
 .line-h {
   font-weight: 600;
@@ -390,38 +367,11 @@ body:has(.strip-pause :checked) .hero-phone::after {
   font-size: 1.8rem;
   font-weight: 600;
 }
-.who .points li {
-  padding: 2.8rem 2.4rem;
-  color: #2b2b2b;
-  background: #f4eee9;
-  border: 0;
-  border-radius: var(--round);
-  box-shadow: 0 1.8rem 4rem -1.6rem rgba(20, 4, 2, 0.6);
-}
-.who .points svg {
-  width: 4rem;
-  height: 4rem;
-  margin-bottom: 2rem;
-  color: var(--red);
-}
-.who .points .copy {
-  color: #4b4540;
-}
 .who > .link {
   margin-top: 4rem;
 }
-.points {
-  display: grid;
-  gap: 2.4rem;
-  margin-top: 5.6rem;
-  list-style: none;
-}
-.points :is(h3, h4) {
-  margin-bottom: 1.4rem;
-}
 
 /* Small tiles and labels. */
-.facts svg,
 .ba-tag,
 .p-trust > * {
   border-radius: 0.8rem;
@@ -1496,7 +1446,6 @@ body:has(.strip-pause :checked) .hero-phone::after {
 .troubles {
   display: grid;
   gap: 1.6rem;
-  margin-top: 4.8rem;
   list-style: none;
 }
 .troubles > li {
@@ -1511,7 +1460,7 @@ body:has(.strip-pause :checked) .hero-phone::after {
   position: relative;
   padding: 3.2rem 2.4rem;
 }
-.trouble h4 {
+.trouble h3 {
   margin-bottom: 1.4rem;
 }
 .trouble .pin {
@@ -1874,10 +1823,6 @@ body:has(.strip-pause :checked) .hero-phone::after {
 
 
 @media (min-width: 700px) {
-  .points {
-    grid-template-columns: 1fr 1fr;
-    gap: 5.6rem 4rem;
-  }
   .troubles,
   .steps {
     grid-template-columns: 1fr 1fr;
@@ -1915,25 +1860,18 @@ body:has(.strip-pause :checked) .hero-phone::after {
     grid-template-columns: 1fr auto;
     column-gap: 4rem;
   }
-  .who > :not(h2, .who-lead, .facts, .who-face) {
+  .who > :not(h2, .who-lead, .who-face) {
     grid-column: 1 / -1;
   }
   .who-face {
-    grid-area: 1 / 2 / span 3;
+    grid-area: 1 / 2 / span 2;
     align-self: end;
     width: auto;
     height: min(38vw, 56rem);
     margin: 0;
   }
-  .who > .facts {
-    margin-bottom: 4.8rem;
-  }
   .who > .link {
     justify-self: start;
-  }
-  .points {
-    grid-template-columns: 1fr 1fr;
-    gap: 3.2rem;
   }
   .line {
     border-radius: var(--round);
